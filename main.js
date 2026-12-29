@@ -3,7 +3,7 @@ import {makeStage} from './world.js';import {makeGame} from './game.js';import {
 window.__up=1;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],body=document.body,coarse=matchMedia('(pointer:coarse)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 history.scrollRestoration='manual';scrollTo(0,0);
 let n=0;const step=()=>{$('#bar').style.width=Math.min(100,++n/17*100)+'%'};
-const W=await makeStage($('#stage'),{shadow:1024,onStep:step}).catch(e=>{$('#load').innerHTML='<p>جهازك أو متصفحك ما قدر يشغّل الرسم.<br>جرّب متصفح أحدث.</p>';throw e});
+const W=await makeStage($('#stage'),{shadow:1024,onStep:step}).catch(e=>{$('#load').innerHTML=/webgl/i.test(e?.message)?'<p>جهازك أو متصفحك ما قدر يشغّل الرسم.<br>جرّب متصفح أحدث.</p>':'<p>بعض الملفات ما وصلت.</p><button class="btn" onclick="location.reload()">حدّث الصفحة</button>';throw e});
 performance.mark('stage');const{T}=W;W.setPlace(0);performance.mark('place');
 // the picture is drawn at a width this machine can keep up with
 const WID=[1440,1200,1000,840,700,580];let q=devicePixelRatio*innerWidth>1700?1:2,slow=0,fast=0,ft=16;const fit=()=>{W.resize(innerWidth,innerHeight,Math.min(1.5,WID[q]/Math.max(innerWidth,innerHeight*1.2)))};addEventListener('resize',fit);fit();
@@ -72,7 +72,7 @@ let warmed=false;async function warm(){if(warmed)return;warmed=true;const L=[];f
 // ---- every frame
 const cp=new T.Vector3(),cl=new T.Vector3();function walk(dt){const p=where();sp+=(p-sp)*(1-Math.exp(-dt*(calm?30:4.2)));const i=Math.min(K.length-1,sp|0),j=Math.min(K.length-1,i+1),u=ease(sp-i),L=(a,b)=>lerp(a,b,u);
  const want=lerp(K[i].h,K[j].h,sp-i),dx=clamp(want-hx,-dt*9,dt*9);hx+=dx;const v=Math.abs(dx)/Math.max(dt,.001);moving+=((v>.12?1:0)-moving)*Math.min(1,dt*9);if(Math.abs(dx)>.0004)face=dx<0?1:-1;ph+=Math.abs(dx)*.60;hero.face=face;if(moving>.35){hero.pose(v>4.5?'run':'walk',v>4.5?ph*.62:ph);if((ph*2|0)!==(walk.s|0)){walk.s=ph*2|0;sound.step();W.burst(hx,.05,.4,2,{kind:'dust',v:1.4,up:1,life:.4})}}else hero.pose('idle',t*.5);hero.at(hx,0,0);
- const ar=W.cam.aspect,z=ar<1.5?Math.min(2.1,1.5/ar):1;cp.set(L(K[i].c[0],K[j].c[0]),L(K[i].c[1],K[j].c[1]),L(K[i].c[2],K[j].c[2])*z);cl.set(L(K[i].l[0],K[j].l[0]),L(K[i].l[1],K[j].l[1]),0);if(ar<1)cp.x=lerp(cp.x,hx-.6,.55),cl.x=lerp(cl.x,hx-.6,.55);const s=calm?0:1;shake=Math.max(0,shake-dt*2.4);cp.x+=mx*.38*s+(Math.random()-.5)*shake*.2;cp.y+=-my*.16*s+(Math.random()-.5)*shake*.2;
+ const ar=W.cam.aspect,z=ar<1.5?Math.min(2.1,1.5/ar):1;cp.set(L(K[i].c[0],K[j].c[0]),L(K[i].c[1],K[j].c[1]),L(K[i].c[2],K[j].c[2])*z);cl.set(L(K[i].l[0],K[j].l[0]),L(K[i].l[1],K[j].l[1]),0);if(ar<1){const f=.55*Math.min(1,Math.abs(sp-4));cp.z=Math.max(cp.z,11.5);cp.x=lerp(cp.x,hx-.6,f);cl.x=lerp(cl.x,hx-.6,f)}const s=calm?0:1;shake=Math.max(0,shake-dt*2.4);cp.x+=mx*.38*s+(Math.random()-.5)*shake*.2;cp.y+=-my*.16*s+(Math.random()-.5)*shake*.2;
  if(tw){tw.t+=dt;const k=ease(tw.t/tw.d),e=tw.back?1-k:k;const d=4.725/2/Math.tan(15*Math.PI/180)*(ar<16/9?16/9/ar:1);cp.lerp(new T.Vector3(FX,3.05,-1.7+d*.985),e);cl.lerp(new T.Vector3(FX,3.05,-1.7),e);if(tw.t>=tw.d){const f=tw.done;tw=null;f()}}
  W.cam.position.copy(cp);W.cam.lookAt(cl);
  // the light follows the hand on the sword

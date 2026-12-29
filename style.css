@@ -53,3 +53,5 @@ kbd{font:700 .95em Plex;background:var(--ink);color:var(--paper);padding:.05em .
 /* phones on their side: the practice list becomes one line of tags so the hero stays in view */
 @media (max-height:480px){.me .hp{width:min(240px,27vw)}.me .br{width:min(180px,20vw)}#boss .meter{width:28vw}#boss{left:44%}}
 @media (max-height:480px) and (pointer:coarse){.s.train{justify-content:flex-start;padding-top:10px}.s.train h2{display:none}#moves{position:sticky;top:10px;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;padding:.7rem 1.2rem;font-size:.85rem;min-width:0;max-width:78vw;margin-inline-end:84px}#moves b{display:none}}
+/* narrow windows: words sit above the hero, not on his face */
+@media (max-aspect-ratio:1/1){.s.left,.s.high,.s.right{justify-content:center;padding-top:6vh;padding-bottom:64vh}.s.low{padding-bottom:98vh}}
