@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#333"><canvas id="c" style="display:block"></canvas><pre id="e" style="color:#f55;position:absolute;top:0"></pre><script src="../art.js"></script>
+<script type="importmap">{"imports":{"three":"../lib/three.module.js"}}</script><base href="../"><script type="module">
+onerror=(m)=>e.textContent+=m+'\n';const ce=console.error;console.error=(...a)=>{e.textContent+=a.join(' ').slice(0,1500)+'\n';ce(...a)};
+try{const{makeStage}=await import('./world.js');const q=+location.hash.slice(1)||0;const w=await makeStage(c,{keep:true,samples:4,shadow:2048});w.resize(1600,900,1);w.setPlace(q);const x=q==2?0:-6;
+const h=new w.Hero();h.pose(q==1?'s1':q==2?'s3':'idle',q?.62:0);h.at(x+1.5);const A=[['mute',x-2.6],['crawl',x-4.4],['giant',x+5]];if(q==2)A.splice(0,3,['brother',x-3.4]);for(const[k,X]of A){const f=new w.Foe(k,1);f.pose(0,0);f.face=X>x+1.5?1:-1;f.at(X,0,-.1)}
+w.cam.position.set(x,2,q==2?13:11.5);w.cam.lookAt(x,1.95,0);w.burst(x-1,1.6,.3,60,{kind:'mix'});for(let i=0;i<4;i++)w.render(3+i*.03,.04,x);document.title='ready'}catch(x){e.textContent+=x.stack}</script>

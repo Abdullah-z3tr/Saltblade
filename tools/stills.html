@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888"><canvas id="c" width="1600" height="900" style="display:block"></canvas><script src="../art.js"></script><script>
+const g=c.getContext('2d'),q=+location.hash.slice(1)||0;
+if(q<3){useWorld(q);backdrop(g,300+q*200);const L=[['idle',0,1250],['run',.1,750],['s1',.7,300]];for(const[n,u,x]of L){shade(g,hero(n,u),x,GY+60,.85);put(g,hero(n,u),x,GY+60,.85)}}
+if(q==3){g.fillStyle=ASH;g.fillRect(0,0,1600,900);put(g,foe('mute',0,0),180,860,.9);put(g,foe('mute',.5,0),480,860,.9);put(g,foe('crawl',0,0),750,860,.9);put(g,foe('giant',0,0),1000,870,.8);put(g,foe('brother',0,0),1330,880,.85)}
+if(q==4){g.fillStyle=ASH;g.fillRect(0,0,1600,900);[['walk',.1],['walk',.4],['s1',0],['s1',.4],['s2',.6],['s3',.3],['s3',.8],['dodge',1],['hurt',0],['leap',0]].forEach(([n,u],i)=>put(g,hero(n,u),200+(i%5)*310,430+(i/5|0)*440,.62))}
+document.title='ready'</script>

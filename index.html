@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>سيّاف الملح</title>
+<meta name="description" content="فيلم قصير ولعبة قتال في عالم واحد مرسوم بالحبر."><meta name="theme-color" content="#0e0c0c"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><link rel="preload" href="fonts/arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head>
+<body class="loading">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="ink" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" id="turb"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><filter id="ink2"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="load"><p>نجهّز الحبر</p><i><b id="bar"></b></i></div>
+<main id="story">
+ <section class="s title"><h1 class="write">سيّاف الملح</h1><p class="note write d1">فيلم قصير، وبعده لعبة. انزل وامشِ معه.</p><svg class="down" viewBox="0 0 60 90" aria-hidden="true"><path pathLength="1" d="M31 4C26 28 35 46 29 78M8 58C16 66 22 74 29 82C36 72 44 66 53 60"/></svg></section>
+ <section class="s left"><h2 class="write">هنا كان فيه بحر.</h2><p class="note write d1">نشف، وبقي الملح. وبقي ضاري يمشي عليه.</p></section>
+ <section class="s high"><h2 class="write">سيفه اسمه «ثِقَل»</h2><p class="note write d1">كان غطاء بئر. حرّك المؤشر عليه وشف المعدن يلمع.</p></section>
+ <section class="s low"><h2 class="write">الصُّمّ</h2><p class="note write d1">يطلعون من الآبار. جرّب تضغط على واحد منهم.</p></section>
+ <section class="s film"><div class="ask"><button id="play" class="btn big">شغّل الفيلم</button><p class="note write d1" id="lockmsg">دقيقة و50 ثانية. اللعبة تنفتح بعده.</p></div></section>
+ <section class="s left after"><h2 class="write">الحين دورك.</h2><p class="note write d1">أخوه صخر نزل البئر عشان يحمي الناس، وما رجع مثل ما كان. وصّل ضاري له: أرض الملح، ثم البلدة، ثم القاع.</p></section>
+ <section class="s train after"><h2 class="write">جرّب يدك</h2><ul id="moves" class="note"><li data-m="move"><b><i dir="ltr"><kbd>A</kbd><kbd>D</kbd></i> أو الأسهم</b><span>امشِ</span></li><li data-m="jump"><b><kbd>Space</kbd></b><span>نط</span></li><li data-m="slash"><b><kbd>J</kbd> أو <kbd>X</kbd></b><span>اضرب، وكرّرها ثلاث</span></li><li data-m="heavy"><b><kbd>K</kbd></b><span>ضربة ثقيلة، تكسر الكبير</span></li><li data-m="dodge"><b><kbd>Shift</kbd></b><span>تفادَ لحظة الضربة</span></li></ul></section>
+ <section class="s gate after"><p class="note write">إذا لمعت عين الوحش، ضربته جاية. وبعد كل قتال تختار لك قوة.</p><button id="enter" class="btn big">ادخل اللعبة</button></section>
+</main>
+<div id="cine" hidden><video id="film" poster="film/poster.jpg" preload="metadata" playsinline></video><div class="bar"><button id="fplay" class="btn">وقّف</button><button id="fmute" class="btn">اكتم الصوت</button><i><b id="fbar"></b></i><button id="fclose" class="btn">ارجع</button></div></div>
+<div id="hud" hidden><div class="me"><div class="meter hp"><b></b><u></u></div><div class="meter br"><b></b></div><div id="gear"></div></div><div id="combo"></div><div id="boss" hidden><span>صخر</span><div class="meter"><b></b></div></div><div id="go"><svg viewBox="0 0 120 60"><path pathLength="1" d="M114 30C84 24 52 36 14 30M38 8C28 16 20 24 12 30C22 38 30 46 40 54"/></svg></div><div id="place"></div></div>
+<div id="words" aria-hidden="true"></div>
+<nav id="tools"><button id="mute" class="btn">الصوت</button><button id="pause" class="btn" hidden>وقّف</button></nav>
+<div id="touch" hidden><div class="pad"><button data-k="r" aria-label="يمين">‹</button><button data-k="l" aria-label="يسار">›</button></div><div class="acts"><button data-a="dodge">تفادَ</button><button data-a="heavy">ثقيلة</button><button data-a="jump">نط</button><button data-a="slash">اضرب</button></div></div>
+<div id="panel" hidden role="dialog" aria-modal="true"></div>
+<div id="turn"><p>لفّ جوالك بالعرض عشان تلعب.</p></div>
+<div id="blood" aria-hidden="true"></div>
+<noscript>الموقع يحتاج جافاسكربت.</noscript>
+<script>setTimeout(()=>{if(window.__up)return;const b=document.createElement('button');b.className='btn';b.textContent='طوّل التحميل؟ حدّث الصفحة';b.onclick=()=>location.reload();document.querySelector('#load')?.append(b)},12000)</script><script src="art.js"></script><script type="module" src="main.js"></script></body></html>
