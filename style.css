@@ -29,7 +29,7 @@ path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-line
 @media (max-width:760px){#map{gap:.7rem;padding-inline:.9rem}#map .how2{display:none}.road button{font-size:.8rem}.road .main{font-size:.95rem}}@media (max-height:480px){#map{padding-block:.1rem .2rem}.road button{min-height:36px}}
 @keyframes draw{0%{stroke-dashoffset:1}45%,75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 .btn{font:700 1rem Plex;color:var(--paper);background:var(--ink);border:0;padding:.55rem 1.15rem .65rem;min-height:44px;cursor:pointer;clip-path:polygon(2% 10%,30% 3%,64% 8%,99% 0,97% 46%,100% 92%,70% 96%,38% 91%,3% 100%,0 52%);transition:background .15s,transform .15s}.btn:hover{background:var(--blood);transform:scale(1.04) rotate(-.6deg)}.btn:active{transform:scale(.97)}
-.btn:focus-visible{outline:3px solid var(--ember);outline-offset:-5px}.big{font-size:clamp(1.5rem,2.6vw,2.2rem);padding:.8rem 2.6rem 1rem}
+.btn:focus-visible,.pad #panel .btn:focus{outline:3px solid var(--ember);outline-offset:-5px}.big{font-size:clamp(1.5rem,2.6vw,2.2rem);padding:.8rem 2.6rem 1rem}
 #moves{list-style:none;padding:1.4rem 1.7rem;display:grid;gap:.5rem;min-width:min(26rem,88vw)}#moves li{display:flex;justify-content:space-between;gap:1.6rem;align-items:center;position:relative}#moves b{font-weight:400}#moves i{font-style:normal;unicode-bidi:isolate}#moves span{font-weight:700}
 #moves li::after{content:"";position:absolute;inset:50% -6px auto;height:4px;background:var(--blood);transform:scaleX(0) rotate(-1deg);transform-origin:right;transition:transform .35s;border-radius:3px}#moves li.ok::after{transform:scaleX(1) rotate(-1deg)}
 kbd{font:700 .95em Plex;background:var(--ink);color:var(--paper);padding:.05em .55em .15em;margin:0 .12em}

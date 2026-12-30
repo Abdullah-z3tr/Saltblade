@@ -30,7 +30,9 @@ function paintBlade(g,h,img){const r=rng(5),b=bladePath();const both=(f)=>{f(g);
  for(const[x,y,q]of[[196,49,11],[352,52,15],[372,53,8],[142,-48,9],[420,-51,12]]){g.fillStyle='#0b090b';g.beginPath();g.moveTo(x-q,y*1.12);g.lineTo(x+r()*4,y-Math.sign(y)*q*.9);g.lineTo(x+q*.7,y*1.12);g.fill()}
  g.lineWidth=5;g.strokeStyle='#09070a';g.stroke(b)}
 // a normal map read from a height picture
-function reliefOf(src,k=1,soft=0){const w=src.width,h=src.height,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});if(soft){const q=document.createElement('canvas');q.width=w/soft|0;q.height=h/soft|0;const z=q.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(src,0,0,q.width,q.height);g.imageSmoothingQuality='high';g.drawImage(q,0,0,w,h)}else g.drawImage(src,0,0);const D=g.getImageData(0,0,w,h),a=D.data,H=new Float32Array(w*h);for(let i=0;i<H.length;i++)H[i]=a[i*4]/255;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,dx=(H[i+(x<w-1?1:0)]-H[i-(x?1:0)])*k,dy=(H[i+(y<h-1?w:0)]-H[i-(y?w:0)])*k,l=1/Math.hypot(dx,dy,1),j=i*4;a[j]=(-dx*l*.5+.5)*255;a[j+1]=(dy*l*.5+.5)*255;a[j+2]=(l*.5+.5)*255;a[j+3]=255}g.putImageData(D,0,0);return c}
+const run=G=>{let r;while(!(r=G.next()).done);return r.value};const reliefOf=(...a)=>run(reliefG(...a));
+const slices=async G=>{let r,t=performance.now();while(!(r=G.next()).done)if(performance.now()-t>7){await new Promise(f=>setTimeout(f));t=performance.now()}return r.value};
+function* reliefG(src,k=1,soft=0){const w=src.width,h=src.height,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});if(soft){const q=document.createElement('canvas');q.width=w/soft|0;q.height=h/soft|0;const z=q.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(src,0,0,q.width,q.height);g.imageSmoothingQuality='high';g.drawImage(q,0,0,w,h)}else g.drawImage(src,0,0);const D=g.getImageData(0,0,w,h),a=D.data,H=new Float32Array(w*h);for(let i=0;i<H.length;i++)H[i]=a[i*4]/255;yield;for(let y=0;y<h;y++){if(!(y&31))yield;for(let x=0;x<w;x++){const i=y*w+x,dx=(H[i+(x<w-1?1:0)]-H[i-(x?1:0)])*k,dy=(H[i+(y<h-1?w:0)]-H[i-(y?w:0)])*k,l=1/Math.sqrt(dx*dx+dy*dy+1),j=i*4;a[j]=(-dx*l*.5+.5)*255;a[j+1]=(dy*l*.5+.5)*255;a[j+2]=(l*.5+.5)*255;a[j+3]=255}}g.putImageData(D,0,0);return c}
 
 export function makeHero({scene,R,tex,env,uniforms,noise,lamprim,blob,shade,cast,crackU,tintU,edgeU,wind}){
  const img={metal:tex.metalcolor.image,cloth:tex.clothcolor.image,stone:tex.stonecolor.image};
@@ -56,15 +58,16 @@ export function makeHero({scene,R,tex,env,uniforms,noise,lamprim,blob,shade,cast
 
  // ---- the parts of an outfit, inked once on one sheet: colour, relief and shine
  const sheets=new Map(),K=1;
- function sheet(name){let sh=sheets.get(name);if(sh)return sh;const O=OUTFITS[name],W=1024,cells={},list=Object.entries(O.parts).sort((a,b)=>b[1].b[1]-a[1].b[1]);let x=2,y=2,row=0;
+ const sheet=n=>sheets.get(n)||run(sheetG(n)),bake=async n=>sheets.get(n)||slices(sheetG(n));
+ function* sheetG(name){let sh;const O=OUTFITS[name],W=1024,cells={},list=Object.entries(O.parts).sort((a,b)=>b[1].b[1]-a[1].b[1]);let x=2,y=2,row=0;
   for(const[n,p]of list){const w=Math.ceil(p.b[0]*K)+12,h=Math.ceil(p.b[1]*K)+12;if(x+w>W){x=2;y+=row;row=0}cells[n]={x:x+6,y:y+6,w:p.b[0]*K,h:p.b[1]*K,b:p.b};x+=w;row=Math.max(row,h)}
-  const H=Math.ceil((y+row+4)/4)*4,cv=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return[c,c.getContext('2d')]},[a,g]=cv(),[sc,s]=cv();const A=painter(g,s,img);
-  for(const[n,p]of list){const q=cells[n];for(const c of[g,s]){c.save();c.beginPath();c.rect(q.x-5,q.y-5,q.w+10,q.h+10);c.clip();c.translate(q.x+p.b[2]*K,q.y+p.b[3]*K);c.scale(K,K)}p.d(A);g.restore();s.restore()}
+  const H=Math.ceil((y+row+4)/4)*4,cv=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return[c,c.getContext('2d',{willReadFrequently:true})]},[a,g]=cv(),[sc,s]=cv();const A=painter(g,s,img);
+  for(const[n,p]of list){const q=cells[n];for(const c of[g,s]){c.save();c.beginPath();c.rect(q.x-5,q.y-5,q.w+10,q.h+10);c.clip();c.translate(q.x+p.b[2]*K,q.y+p.b[3]*K);c.scale(K,K)}p.d(A);g.restore();s.restore();yield}
   // height: every piece swells towards its middle, and its own light and dark stand for dents
   const[hc,h]=cv();h.fillStyle='#000';h.fillRect(0,0,W,H);const[wc,w]=cv();w.drawImage(a,0,0);w.globalCompositeOperation='source-in';w.fillStyle='#fff';w.fillRect(0,0,W,H);for(const f of[14,7,3]){const q=document.createElement('canvas');q.width=W/f|0;q.height=H/f|0;const z=q.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(wc,0,0,q.width,q.height);h.globalAlpha=f===14?1:.5;h.imageSmoothingQuality='high';h.drawImage(q,0,0,W,H)}h.globalAlpha=.42;h.drawImage(a,0,0);h.globalAlpha=1;
   const c=document.createElement('canvas');c.width=W;c.height=H*2;const f=c.getContext('2d');f.drawImage(a,0,0);w.globalCompositeOperation='source-in';w.fillStyle=O.edge||'#a8977a';w.fillRect(0,0,W,H);for(let i=0;i<10;i++)f.drawImage(wc,Math.cos(i/10*TAU)*1.7,H+Math.sin(i/10*TAU)*1.7);
   const mk=(c,srgb)=>{const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;R.initTexture(t);return t},both=(src,fill)=>{const c=document.createElement('canvas');c.width=W;c.height=H*2;const q=c.getContext('2d');q.fillStyle=fill;q.fillRect(0,0,W,H*2);q.drawImage(src,0,0);return c};
-  sh={O,cells,W,H:H*2,map:mk(c,1),nrm:mk(both(reliefOf(hc,2.6,2),'#8080ff')),spec:mk(both(sc,'#000'))};sheets.set(name,sh);return sh}
+  yield;const rel=yield*reliefG(hc,2.6,2);yield;if(sheets.has(name))return sheets.get(name);sh={O,cells,W,H:H*2,map:mk(c,1)};yield;sh.nrm=mk(both(rel,'#8080ff'));yield;sh.spec=mk(both(sc,'#000'));if(sheets.has(name))return sheets.get(name);sheets.set(name,sh);return sh}
  function matOf(sh){const cc=sh.cells.cape,u={uFlash:{value:0},uDie:{value:0},uGore:{value:0},uDirt:{value:0},uEye:{value:new T.Color(1,.42,.07)},uVein:{value:0},uVC:{value:new T.Color(1,.3,.05)},uT:{value:0},uHem:{value:0},uCape:{value:cc?new T.Vector4(cc.x/sh.W,1-(cc.y+cc.h)/sh.H,cc.w/sh.W,cc.h/sh.H):new T.Vector4(9,9,1,1)},...uniforms},m=new T.MeshPhongMaterial({map:sh.map,normalMap:sh.nrm,normalScale:new T.Vector2(1.2,1.2),specularMap:sh.spec,specular:0x9a9390,shininess:26,alphaTest:.5,side:T.DoubleSide});m.userData.u=u;
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nuniform float uFlash,uDie,uSelf,uGore,uDirt,uVein,uT,uHem;uniform vec3 uEye,uVC;uniform vec4 uCape;uniform vec3 uRim;uniform vec2 uRimD;${noise}`)
    .replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
@@ -191,7 +194,7 @@ float gore=0.;if(uGore>0.){gore=smoothstep(1.-uGore*.6,1.03-uGore*.6,vn(vMapUv*v
    // the cape
    if(cells.cape){const c=cells.cape,P_=this.cp,b=v;for(let j=0;j<CY;j++)for(let i=0;i<CX;i++){const k=(j*CX+i)*3,l=(j*CX+Math.max(0,i-1))*3,r=(j*CX+Math.min(CX-1,i+1))*3,d=(Math.max(0,j-1)*CX+i)*3,e=(Math.min(CY-1,j+1)*CX+i)*3,ax=(P_[r]-P_[l])*fx,ay=P_[r+1]-P_[l+1],az=P_[r+2]-P_[l+2],bx=(P_[e]-P_[d])*fx,byy=P_[e+1]-P_[d+1],bz=P_[e+2]-P_[d+2];let nx=ay*bz-az*byy,ny=az*bx-ax*bz,nz=ax*byy-ay*bx;const m=1/(Math.hypot(nx,ny,nz)||1);if(nz<0){nx=-nx;ny=-ny;nz=-nz}vert((P_[k]-gx)*fx,(P_[k+1]-gy)*ik,-.155+clamp(P_[k+2],-.7,.7)*.12,nx*m,ny*m,nz*m,c.x+c.w*i/(CX-1),c.y+c.h*j/(CY-1))}for(let j=0;j<CY-1;j++)for(let i=0;i<CX-1;i++){const a=b+j*CX+i;quad(a,a+CX,a+1,a+CX+1)}}
    this.geo.setDrawRange(0,q);this.ix.needsUpdate=true;for(const a of['position','normal','uv'])A[a].needsUpdate=true}}
- return{FORMS,Hero,swordMesh,sheet,outfits:Object.keys(OUTFITS)}}
+ return{FORMS,Hero,swordMesh,sheet,bake,outfits:Object.keys(OUTFITS)}}
 
 // ---- the brush: colour and shine are laid down together
 function painter(g,s,img){const r=rng(11),pat={};for(const n in img){pat[n]=g.createPattern(img[n],'repeat');pat[n].setTransform(new DOMMatrix().scale(n==='metal'?.3:.22))}const grey=m=>`rgb(${m*255|0},${m*255|0},${m*255|0})`;

@@ -4,7 +4,7 @@ An original ink anime told three ways: a short film, a fighting game and one lon
 
 **[▶ Watch the film and play the game](https://salt-swordsman.vercel.app)**
 
-![Dhari drags his sword across the dried sea](docs/shots/film-1-sword.jpg)
+![Dhari against the Deaf Ones at sunset](docs/shots/game-1-salt-land.jpg)
 
 ## The story
 
@@ -12,10 +12,12 @@ The sea dried up and left only salt. Then the wells opened, and the Deaf Ones cl
 
 Dhari's brother Sakhr went down to hold them back alone. So Dhari tore the iron lid off the great well, hammered it into a sword he calls **Thiqal** ("weight"), and went to look for him.
 
+Pictures from the film:
+
 | | |
 |---|---|
-| ![The great well opens](docs/shots/film-2-well.jpg) | ![The Deaf Ones reach the town](docs/shots/film-3-deaf-ones.jpg) |
-| ![The lid becomes a sword](docs/shots/film-4-forged.jpg) | ![The first cut](docs/shots/film-5-first-cut.jpg) |
+| ![Dhari drags his sword across the dried sea](docs/shots/film-1-sword.jpg) | ![The great well opens](docs/shots/film-2-well.jpg) |
+| ![The Deaf Ones reach the town](docs/shots/film-3-deaf-ones.jpg) | ![The lid becomes a sword](docs/shots/film-4-forged.jpg) |
 | ![A crawler leaps](docs/shots/film-6-leap.jpg) | ![At the edge of the well](docs/shots/film-7-down-the-well.jpg) |
 
 ## اللعبة باختصار
@@ -25,7 +27,10 @@ Dhari's brother Sakhr went down to hold them back alone. So Dhari tore the iron 
 أنت ضاري، وسيفك ثقيل. تمشي في ثلاث أماكن: أرض الملح، والبلدة الفاضية، وقاع البئر. في آخرها ينتظرك أخوك صخر.
 
 - إذا لمعت عين الوحش، ضربته جاية. تفاداها.
-- قوتك تكبر من طريقتك في الضرب، بدون ما يوقف القتال.
+- عندك عشر ضربات، وقوتك تكبر من طريقتك في الضرب، بدون ما يوقف القتال.
+- بعد كل مرحلة يتغيّر ضاري: عينه تحمر، ثم تطلع شرر، ثم تصير زرقا.
+- القائمة ساحة تلعب فيها: اقطع اللوحة اللي تبيها بسيفك.
+- فيه ملابس تغيّر طريقة لعبك، ومخبأ في أرض الملح لا تفوّته.
 - الفيلم أول، وتقدر تتخطاه للعبة على طول.
 - على الجوال: لفّ جهازك بالعرض، والأزرار تطلع لك.
 
@@ -37,9 +42,28 @@ Three places, thirteen fights and one boss. A full run takes a few minutes.
 
 | | |
 |---|---|
-| ![Fighting on the salt land](docs/shots/game-1-salt-land.jpg) | ![The empty town](docs/shots/game-2-empty-town.jpg) |
+| ![Night falls on the salt land](docs/shots/game-7-night.jpg) | ![Rain over the empty town](docs/shots/game-2-empty-town.jpg) |
 | ![Lightning jumps between enemies](docs/shots/game-3-chain-lightning.jpg) | ![Powers grow from the way you fight](docs/shots/game-4-growth.jpg) |
 | ![Sakhr, at the bottom of the well](docs/shots/game-5-boss.jpg) | ![An impact frame](docs/shots/game-6-impact-frame.jpg) |
+
+- **Ten blows.** Each one comes from a different mix of keys, and the pause screen lists them all.
+- **Cuts land where the blade does.** Limbs, heads and halves come off along the line of the swing.
+- **He changes.** After every stage Dhari's eyes and armour turn into something new.
+- **The world answers.** Grass stays cut, crates and racks break, flags fall, crows scatter, and one mound hides a secret.
+
+### The menu is a yard
+
+There is no list of buttons. Dhari walks up to a hanging board and cuts its ropes to choose it. Hit the well and it throws jars at you, with your best streak kept.
+
+![Boards hang from a beam, and the well throws jars](docs/shots/game-8-yard.jpg)
+
+### Outfits
+
+Each outfit gives something and takes something. You see it move before you wear it.
+
+| | |
+|---|---|
+| ![The salt fortress: tough and slow](docs/shots/outfit-1-fortress.jpg) | ![The rider of the hot wind: fast and fragile](docs/shots/outfit-2-rider.jpg) |
 
 ### Controls
 
@@ -91,6 +115,7 @@ Then open `http://127.0.0.1:3078`. Use `serve.py` rather than `python -m http.se
 - pixelfx by patch-gg, MIT licence, in `lib/pixelfx/LICENSE`.
 - Textures and skies from [Poly Haven](https://polyhaven.com), CC0. Links are in `assets/SOURCES.md`.
 - IBM Plex Sans Arabic, OFL licence, in `fonts/LICENSE`.
+- First-stage music plays recordings from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0) and the Sonatina Symphonic Orchestra by Mattias Westlund (CC Sampling Plus 1.0). The full list is in `docs/music-sources.md`.
 - The film's sound effects are recordings from the Sonniss GDC library, mixed into the film only.
 
 The story, characters and music are original, by [Abdullah-z3tr](https://github.com/Abdullah-z3tr).

@@ -22,7 +22,7 @@ export function makeDress({W,hero,ui,sound,panel,shut,save}){let calm=0;
  function close(n){const o=on;W.post.draw.value=o.draw;hero.wear(o.now);hero.at(o.x,o.y,0);on=null;g.visible=false;document.querySelector('#panel').classList.remove('dressing');shut();o.done?.(n)}
  return{get on(){return!!on},FITS,
   // the first drawing of an outfit takes a moment, so it happens while nothing is moving
-  async ready(){for(const n of Object.keys(FITS)){if(seen[n])continue;seen[n]=1;W.suit(n);await new Promise(r=>setTimeout(r,60))}},
+  async ready(){for(const n of Object.keys(FITS)){if(seen[n])continue;await W.bake(n);seen[n]=1;await new Promise(r=>setTimeout(r,60))}},
   open({x,y=0,now,first,open,done,fresh}){list=Object.keys(FITS);on={x,y,now,open,done,fresh,draw:W.post.draw.value};W.post.draw.value=2;i=Math.max(0,list.indexOf(first||now));hero.wear(list[i]);hero.face=1;k=0;u=0;g.position.set(x,0,5.8);g.visible=true;back.material.uniforms.k.value=0;draw();
    if(fresh){calm=performance.now()+900;sound.gong?.();sound.surge?.();ui.buzz([40,30,120]);W.wave(x,1.6,1.3)}},
   key(c){if(!on)return false;if(performance.now()<calm)return true;if(c==='KeyA'||c==='ArrowLeft')turn(1);else if(c==='KeyD'||c==='ArrowRight')turn(-1);else if(c==='KeyE'||c==='Enter')take();else if(c==='Escape')close();else return false;return true},
