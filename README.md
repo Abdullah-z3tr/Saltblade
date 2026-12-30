@@ -4,7 +4,7 @@ An original ink anime told three ways: a short film, a fighting game and one lon
 
 **[▶ Watch the film and play the game](https://salt-swordsman.vercel.app)**
 
-![Dhari in the salt land](docs/shots/game-1-salt-land.jpg)
+![A blow lands on the mountain of bells](docs/shots/game-1-bells.jpg)
 
 ## The story
 
@@ -26,10 +26,10 @@ Six places, twenty-four fights and one boss: the salt land, the empty town, the 
 
 | | |
 |---|---|
-| ![The empty town in the rain](docs/shots/place-2-empty-town.jpg) | ![The drowned palms](docs/shots/place-3-drowned-palms.jpg) |
-| ![The mountain of bells](docs/shots/place-4-bells.jpg) | ![The salt kilns](docs/shots/place-5-kilns.jpg) |
-| ![Sakhr, at the bottom of the well](docs/shots/place-6-boss.jpg) | ![The wheel, guardian of the kilns](docs/shots/fight-1-wheel.jpg) |
-| ![The sword opens on its chain](docs/shots/fight-2-chain-sword.jpg) | ![A heavy blow lands](docs/shots/fight-3-heavy.jpg) |
+| ![Night in the salt land](docs/shots/place-1-salt-land.jpg) | ![The empty town in the rain](docs/shots/place-2-empty-town.jpg) |
+| ![The drowned palms](docs/shots/place-3-drowned-palms.jpg) | ![The mountain of bells](docs/shots/place-4-bells.jpg) |
+| ![The salt kilns](docs/shots/place-5-kilns.jpg) | ![Sakhr, at the bottom of the well](docs/shots/place-6-boss.jpg) |
+| ![The wheel, guardian of the kilns](docs/shots/fight-1-wheel.jpg) | ![The sword opens on its chain](docs/shots/fight-2-chain-sword.jpg) |
 
 - **Twelve blows.** Each one comes from a different mix of keys, and the pause screen lists them all.
 - **A sword with joints.** The slab opens into four plates on a chain for the long whip blow, then snaps shut.
@@ -43,7 +43,7 @@ Six places, twenty-four fights and one boss: the salt land, the empty town, the 
 
 There is no list of buttons. Click a hanging board, or walk up to it and press Enter. Hit the well and it throws jars at you, with your best streak kept.
 
-![Boards hang from a beam, and the well throws jars](docs/shots/game-8-yard.jpg)
+![Boards hang from a beam, and the well throws jars](docs/shots/menu-yard.jpg)
 
 ### Outfits
 
