@@ -47,9 +47,12 @@ const ui={hud(h,b,c,boss){hp.style.transform=hl.style.transform=`scaleX(${clamp(
 performance.mark('site');const game=makeGame(W,ui,{hero,set});
 // ---- his clothes: kept between visits
 const keep=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('sayyaf-'+k));localStorage.setItem('sayyaf-'+k,JSON.stringify(v))}catch{}};
-const fin=makeEpilogue({sound,icon,POWERS,MOVES,FORM,STAGES,NAMES,FITS:FITS,count:(...a)=>count(...a),set,calm});
+const fin=makeEpilogue({sound,icon,POWERS,MOVES,FORM,STAGES,NAMES,FITS:FITS,count:(...a)=>count(...a),set,calm,small:coarse});
 // after the last page: once more from the start, or back to the yard
-function ending(s,f){const back=()=>{mode='game';$('#pause').textContent='وقّف';$('#hud').hidden=$('#pause').hidden=false;$('#touch').hidden=!coarse;last=performance.now()};fin.play(s,f,[['العب من جديد',()=>{back();game.p.x=-42;game.start()}],['القائمة',()=>{back();toYard()}]])}
+// a phone cannot hold the fight and the last pages together: the 3D picture is let go first, and the page starts fresh after
+const fresh=to=>{try{sessionStorage.setItem('saltblade-go',to)}catch{}location.reload()};let letGo=false;
+$('#stage').addEventListener('webglcontextlost',()=>{if(letGo||mode==='end')return;mode='lost';sound.pause?.();$('#load').innerHTML='<p>جهازك فرّغ ذاكرة الرسم.</p><button class="btn big">كمّل من آخر مرحلة</button>';$('#load button').onclick=()=>fresh('yard');body.classList.add('loading')});
+function ending(s,f){if(coarse&&!letGo){letGo=true;W.R.forceContextLoss()}const again=()=>letGo||fin.sick||W.R.getContext().isContextLost();const back=()=>{mode='game';$('#pause').textContent='وقّف';$('#hud').hidden=$('#pause').hidden=false;$('#touch').hidden=!coarse;last=performance.now()};fin.play(s,f,[['العب من جديد',()=>{if(again())return fresh('new');back();game.p.x=-42;game.start()}],['القائمة',()=>{if(again())return fresh('yard');back();toYard()}]])}
 let worn=keep('fit');if(!FITS[worn])worn='salt';const got=new Set(keep('got')||[]);hero.wear(worn);game.fit=FITS[worn];
 const TRY=/[?&]all\b/.test(location.search);/* ?all opens every outfit, to look at them */
 const dress=makeDress({W,hero,ui,sound,panel,shut,save(n){worn=n;keep('fit',n);game.fit=FITS[n];got.add(n);keep('got',[...got])}});
@@ -108,10 +111,10 @@ const cp=new T.Vector3(),cl=new T.Vector3();function walk(dt){const p=where();sp
  SHOW.forEach((s,k)=>{const g=clamp((sp-2.42-k*.13)/.3);if(g>.02&&s.v<=.02&&g>s.v){W.burst(s.x,.1,.2,12,{kind:'ink',v:3,up:4});W.kick(s.x);sound.crumble?.()}s.v=g;s.f.visible=g>0&&sp<4.6;s.hit=Math.max(0,s.hit-dt*5);if(s.die){s.die+=dt;if(s.die>2.6){s.die=0}}s.f.face=-1;s.f.flash=s.hit>.6?.8:0;s.f.die=s.die?clamp(s.die/1.1):0;if(s.f.g.visible)s.f.update(dt,{st:s.hit>.1?'stun':'idle',u:1-s.hit,x:s.x-s.hit*.25,y:-(s.h+.8)*(1-out(g))+(s.die>1.6?-(s.h+.8)*(1-out((s.die-1.6))):0),z:-.3-k*.15});else s.f.eyes.visible=false;const l=label[k],on=g>.95&&sp<3.75&&!s.die&&!tw;l.hidden=!on;if(on){const[a,b]=spot(s.x,s.h+.55);l.style.left=a+'px';l.style.top=b+'px'}});
  if(sp>5.75&&!tw&&Math.abs(hx+36)<.4){label.forEach(l=>l.hidden=true);train()}}
 let pe=true;const endPad=()=>{const p=navigator.getGamepads?.()[0],d=!!(p?.buttons[0]?.pressed||p?.buttons[9]?.pressed);if(d&&!pe)fin.press();pe=d};
-function loop(now){requestAnimationFrame(loop);const ms=now-last;if(document.hidden||mode==='film'||window.__hold||mode==='end'){if(mode==='end')endPad();last=now;return}if(ms<7)return;last=now;const dt=Math.min(.05,ms/1000);t+=dt;pace(Math.min(ms,120));padPoll();
+function loop(now){requestAnimationFrame(loop);const ms=now-last;if(document.hidden||mode==='film'||window.__hold||mode==='end'||mode==='lost'){if(mode==='end')endPad();last=now;return}if(ms<7)return;last=now;const dt=Math.min(.05,ms/1000);t+=dt;pace(Math.min(ms,120));padPoll();
  if(dress.on){dress.frame(t,dt);return}
  if(draw<2&&!body.classList.contains('loading')){draw=Math.min(2,draw+dt*(draw<1?.62:.5));W.post.draw.value=draw}
  if(mode==='walk'){walk(dt);road();W.trailFade();W.render(t,dt,W.cam.position.x)}else{if(mode==='train'){const p=where();sp+=(p-sp)*(1-Math.exp(-dt*6));if(p<5.72){untrain();return}road()}yard.frame(game.paused?0:dt);game.frame(dt)}}
-hero.pose('idle',0);hero.at(8.2,0,0);hero.step(1/60);W.cam.position.set(...K[0].c);W.cam.lookAt(...K[0].l);await game.prime();W.post.draw.value=draw;hush=performance.now()+2500;performance.mark('ready');body.classList.remove('loading');secs[0].classList.add('in');requestAnimationFrame(loop);
+hero.pose('idle',0);hero.at(8.2,0,0);hero.step(1/60);W.cam.position.set(...K[0].c);W.cam.lookAt(...K[0].l);await game.prime();W.post.draw.value=draw;hush=performance.now()+2500;performance.mark('ready');{let to=null;try{to=sessionStorage.getItem('saltblade-go');sessionStorage.removeItem('saltblade-go')}catch{}if(to)await new Promise(ok=>{$('#load').innerHTML=`<button class="btn big">${to==='new'?'ابدأ من جديد':'ادخل'}</button>`;const b=$('#load button');b.focus();b.onclick=()=>{ok();setTimeout(()=>enter(to==='new'))}})}body.classList.remove('loading');secs[0].classList.add('in');requestAnimationFrame(loop);
 setTimeout(()=>warm().then(()=>dress.ready()),1200);
 window.__game={W,fin,ending,game,hero,dress,wardrobe,yard,ui,sound,enter:()=>enter(true),toYard:()=>enter(),get mode(){return mode},get sp(){return sp},get q(){return q},get ft(){return ft}};
