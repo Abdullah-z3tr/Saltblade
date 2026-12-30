@@ -10,7 +10,7 @@ export const NEW={
  bell:{hp:88,v:1.7,reach:2.5,dmg:14,wind:.7,rec:.9,h:2.3,fly:.12,gut:'metal'},
  burnt:{hp:56,v:3.2,reach:2.4,dmg:12,wind:.5,rec:.7,h:2.1,gut:'fire'},
  drummer:{hp:78,v:2,reach:6.2,dmg:12,wind:.85,rec:.9,h:2,gut:'blood'},
- wheel:{hp:640,v:1.7,reach:3.3,dmg:19,wind:.8,rec:1,h:3.6,armor:1,gut:'wood',boss:'الناعور'}};
+ wheel:{hp:500,v:1.7,reach:3.3,dmg:9,wind:.8,rec:1,h:3.6,armor:1,gut:'wood',boss:'الناعور'}};
 // what the page says the first time one shows up: how to beat him
 export const HINT={crow:'غراب الملح: كسّر حجارته بسيفك',digger:'الحافر: ابعد عن الشق قبل ما يطلع',puller:'الدلّاي: اقطع حبله وهو ممدود',shield:'حامل الباب: كسّر بابه بالثقيلة',bloat:'النافخ: ينفجر، خلّه بينهم',stilt:'أبو عكاز: احصد رجوله بـ S و E',bell:'أبو جرس: نط فوق رنّته',burnt:'المحروق: لا توقف على ناره',drummer:'قارع الطبل: طيّحه أول واحد',wheel:'الناعور: تفاداه وهو يتدحرج'};
 // w: drawn back, s: the blow, r: getting over it (seconds); d: share of his damage; from..to: the distance it suits; p: how often

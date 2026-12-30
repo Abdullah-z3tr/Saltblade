@@ -46,7 +46,7 @@ performance.mark('site');const game=makeGame(W,ui,{hero,set});
 // ---- his clothes: kept between visits
 const keep=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('sayyaf-'+k));localStorage.setItem('sayyaf-'+k,JSON.stringify(v))}catch{}};
 let worn=keep('fit');if(!FITS[worn])worn='salt';const got=new Set(keep('got')||[]);hero.wear(worn);game.fit=FITS[worn];
-const TRY=true;/* while the first stage is on trial every outfit is open */
+const TRY=/[?&]all\b/.test(location.search);/* ?all opens every outfit, to look at them */
 const dress=makeDress({W,hero,ui,sound,panel,shut,save(n){worn=n;keep('fit',n);game.fit=FITS[n];got.add(n);keep('got',[...got])}});
 const wardrobe=(done,o={})=>{body.classList.add('dress');dress.open({x:game.p.x,y:game.p.y,now:worn,open:n=>TRY||n==='salt'||got.has(n),done(n){body.classList.remove('dress');W.spark.intensity=0;hush=performance.now()+800;done?.(n)},...o});hush=performance.now()+1500};
 ui.found=()=>{const a=keep('secret')||[];if(!a.includes('boat'))keep('secret',[...a,'boat']);const p=$('#place');p.innerHTML='<small>لقيت مخبأ الأخوين</small>سيفين خشب، وقارب لاثنين';p.classList.remove('on');void p.offsetWidth;p.classList.add('on','found');setTimeout(()=>p.classList.remove('found'),5200)};
