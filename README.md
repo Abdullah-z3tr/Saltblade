@@ -69,7 +69,7 @@ The site is a single camera move. Scrolling walks Dhari through the world, which
 - **Drawing:** the characters and the sword are drawn stroke by stroke on a canvas, in `art.js`.
 - **World:** three.js with PBR textures, normal and roughness maps, HDRI skies, soft shadows, ambient occlusion, ink outlines and colour grading, in `world.js`.
 - **Pixel effects:** blood, lightning and fire come from the pixelfx library, with extra square particles in `pixels.js`.
-- **Music:** an original score written in code, in `music.js`. It has five moods: three places, a fight and the boss.
+- **Music:** original. The first stage is played by recorded instruments and a recorded men's choir, in three layers that pile up as the fight heats. Every recording and its licence is listed in [docs/music-sources.md](docs/music-sources.md). The other places still use a score generated in `music.js`.
 - **Film:** 1 minute 50 seconds, staged in `film.js` with the same world as the game and rendered frame by frame by `tools/render-film.mjs`.
 - **Testing:** `node tools/bot.mjs` plays the whole game at four skill levels and reports time, falls and dead ends.
 
