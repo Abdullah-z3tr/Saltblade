@@ -39,6 +39,20 @@ Six places, twenty-four fights and one boss: the salt land, the empty town, the 
 - **He changes.** After every stage Dhari's eyes and armour turn into something new.
 - **The world answers.** Grass stays cut, crates and racks break, flags fall, crows scatter, and one mound hides a secret.
 
+### The ending
+
+After the last blow the camera climbs out of the well and shows the whole land from above: the road you walked, where every creature fell, and how many blows it took. Then you see what became of the sword and of Sakhr, and a page with everything you did.
+
+<details>
+<summary>Pictures of the ending (spoilers)</summary>
+
+| | |
+|---|---|
+| ![Your road through the land, from above](docs/shots/end-1-road.jpg) | ![The sea returns](docs/shots/end-2-sea.jpg) |
+| ![The sword becomes a lid again](docs/shots/end-3-sword.jpg) | ![The last page](docs/shots/end-4-last.jpg) |
+
+</details>
+
 ### The menu is a yard
 
 There is no list of buttons. Click a hanging board, or walk up to it and press Enter. Hit the well and it throws jars at you, with your best streak kept.
@@ -77,6 +91,7 @@ The site is a single camera move. Scrolling walks Dhari through the world, which
 ## How it is made
 
 - **Drawing:** the characters and the sword are drawn stroke by stroke on a canvas, in `art.js`.
+- **Ending:** seven pages seen from above, inked in a web worker while you play and shown from `epilogue.js`.
 - **World:** three.js with PBR textures, normal and roughness maps, HDRI skies, soft shadows, ambient occlusion, ink outlines and colour grading, in `world.js`.
 - **Pixel effects:** blood, lightning and fire come from the pixelfx library, with extra square particles in `pixels.js`.
 - **Music:** original, and written as code in `tools/score/world.py`. Every place has a walk and a fight on the same tune, the brother has two pieces, and changes land on the beat. It is played only by recordings: a men's choir, cellos, horns, a medieval lyre, distorted guitars and heavy drums. Every recording and its licence is listed in [docs/music-sources.md](docs/music-sources.md).
@@ -119,6 +134,7 @@ The story, characters and music are original, by [Abdullah-z3tr](https://github.
 - القائمة ساحة تلعب فيها: اضغط اللوحة اللي تبيها، أو امش لها واضغط Enter.
 - فيه ستة ملابس تغيّر طريقة لعبك، ومخبأ في أرض الملح لا تفوّته.
 - كل مكان له موسيقى للمشي وموسيقى للقتال.
+- الخاتمة توريك طريقك كله من فوق، وكم ضربة ضربت، ووش صار على سيفك وأخوك. وتقدر تعيدها من الإعدادات.
 - الصعوبة تختارها: سهل، عادي، صعب.
 - الفيلم أول، وتقدر تتخطاه للعبة على طول.
 - على الجوال: لفّ جهازك بالعرض، والأزرار تطلع لك.

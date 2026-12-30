@@ -35,7 +35,7 @@ const POSE={ // hip, chest, front foot, back foot, hand, sword angle, wind, swor
  leap:[[[0,-250],[-22,-384],[-84,-104],[70,-54],[24,-470],-1.15,1,1]]};
 function pose(name,u){const K=POSE[name],loop=name==='run'||name==='walk'||name==='idle',n=loop?K.length:K.length-1;if(K.length<2)return K[0];const f=loop?(u%1)*n:clamp(u)*n,i=Math.min(f|0,K.length-1),A=K[i],B=K[loop?(i+1)%n:Math.min(i+1,n)],t=f-i;return A.map((a,q)=>q===7?a:Array.isArray(a)?[lerp(a[0],B[q][0],t),lerp(a[1],B[q][1],t)]:lerp(a,B[q],t))}
 // part: 0 whole, 1 everything behind the sword, 2 everything in front of it (the sword itself is a real 3D mesh)
-const voidCtx=document.createElement('canvas').getContext('2d');
+const voidCtx=(typeof document==='undefined'?new OffscreenCanvas(1,1):document.createElement('canvas')).getContext('2d');
 function dhari(G,p,f=0,part=0){let g=part===2?voidCtx:G;const[hip,ch,fF,fB,hand,sa,wind,flip]=p,r=rng(77+f*13),J=a=>(r()-.5)*a,tw=Math.atan2(ch[0]-hip[0],hip[1]-ch[1]);
  const sh=[ch[0]+2,ch[1]+10];
  for(let i=0;i<15;i++){const y=ch[1]-26+i*3;pen(g,ch[0]+10,y,ch[0]+140+wind*130+r()*70,y+60-wind*70+J(46),5+r()*5,12+J(24),i%(GEAR.wind?2:5)===(GEAR.wind?1:2)?EMBER:INK)}
