@@ -2,7 +2,7 @@
 
 An original ink anime told three ways: a short film, a fighting game and one long-shot website. All of it runs in the browser, and every character is drawn by code.
 
-**[▶ Watch the film and play the game](https://salt-swordsman.vercel.app)**
+**[▶ Watch the film and play the game](https://saltblade.vercel.app)**
 
 ![A blow lands on the mountain of bells](docs/shots/game-1-bells.jpg)
 
