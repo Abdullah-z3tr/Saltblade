@@ -1,4 +1,4 @@
-# Salt Blade · نصل الملح
+# Saltblade · نصل الملح
 
 An original ink anime told three ways: a short film, a fighting game and one long-shot website. All of it runs in the browser, and every character is drawn by code.
 
@@ -22,7 +22,7 @@ Pictures from the film:
 
 ## The game
 
-Six places, twenty-four fights and one boss: the salt land, the empty town, the drowned palms, the mountain of bells, the salt kilns and the bottom of the well.
+Six places and twenty-four fights, two of them against a boss: the salt land, the empty town, the drowned palms, the mountain of bells, the salt kilns and the bottom of the well.
 
 | | |
 |---|---|
@@ -33,11 +33,11 @@ Six places, twenty-four fights and one boss: the salt land, the empty town, the 
 
 - **Twelve blows.** Each one comes from a different mix of keys, and the pause screen lists them all.
 - **A sword with joints.** The slab opens into four plates on a chain for the long whip blow, then snaps shut.
-- **Creatures that ask for different answers.** One hides behind a door, one digs under you, one swings from a rope, one wears a bell, one rolls inside a water wheel.
+- **Creatures that ask for different answers.** One hides behind a door, one digs under you, one throws a bucket on a rope and drags you in, one wears a bell, one rolls inside a water wheel.
 - **Cuts land where the blade does.** Limbs, heads and halves come off along the line of the swing.
 - **Three levels.** Easy, normal and hard, in the settings.
 - **He changes.** After every stage Dhari's eyes and armour turn into something new.
-- **The world answers.** Grass stays cut, crates and racks break, flags fall, crows scatter, and one mound hides a secret.
+- **The world answers.** Grass stays cut. In the salt land crates and racks break, flags fall, crows scatter, and one mound hides a secret.
 
 ### The ending
 
@@ -95,14 +95,14 @@ The site is a single camera move. Scrolling walks Dhari through the world, which
 - **World:** three.js with PBR textures, normal and roughness maps, HDRI skies, soft shadows, ambient occlusion, ink outlines and colour grading, in `world.js`.
 - **Pixel effects:** blood, lightning and fire come from the pixelfx library, with extra square particles in `pixels.js`.
 - **Music:** original, and written as code in `tools/score/world.py`. Every place has a walk and a fight on the same tune, the brother has two pieces, and changes land on the beat. It is played only by recordings: a men's choir, cellos, horns, a medieval lyre, distorted guitars and heavy drums. Every recording and its licence is listed in [docs/music-sources.md](docs/music-sources.md).
-- **Film:** 1 minute 50 seconds, staged in `film.js` with the same world as the game and rendered frame by frame by `tools/render-film.mjs`.
-- **Testing:** `node tools/bot.mjs` plays the whole game at four skill levels and reports time, falls and dead ends.
+- **Film:** 1 minute 50 seconds, staged in `film.js` in its own ink-brown version of the game's world (`tools/film-world.js`) and rendered frame by frame by `tools/render-film.mjs`.
+- **Testing:** `node tools/bot.mjs` plays the whole game at four skill levels and reports time, falls and dead ends. It needs Node 22.15 or newer.
 
 There is no build step and nothing to install.
 
 ## Run it on your computer
 
-You need Python 3.
+You need Python 3. On a Mac or Linux the command may be `python3`.
 
 ```
 python serve.py
@@ -125,14 +125,14 @@ The story, characters and music are original, by [Abdullah-z3tr](https://github.
 
 <div dir="rtl">
 
-«نصل الملح» فيلم قصير ولعبة قتال وموقع، كلهم في عالم واحد مرسوم بالحبر. أنت ضاري، وسيفك ثقيل. تمشي في ست أماكن: أرض الملح، والبلدة الفاضية، والنخيل الغرقان، وجبل الأجراس، وأفران الملح، وقاع البئر. في آخرها ينتظرك أخوك صخر.
+«نصل الملح» فيلم قصير ولعبة قتال وموقع، كلهم في عالم واحد مرسوم بالحبر. أنت ضاري، وسيفك ثقيل. تمشي في ستة أماكن: أرض الملح، والبلدة الفاضية، والنخيل الغرقان، وجبل الأجراس، وأفران الملح، وقاع البئر. في آخرها ينتظرك أخوك صخر.
 
 - إذا لمعت عين الوحش، ضربته جاية. تفاداها.
 - الوحوش أنواع كثيرة، ولكل نوع حركاته ونقطة ضعفه.
 - عندك اثنعش ضربة، وسيفك ينفتح على سلسلته، وقوتك تكبر من طريقتك في الضرب، بدون ما يوقف القتال.
 - بعد كل مرحلة يتغيّر ضاري: عينه تحمر، ثم تطلع شرر، ثم تصير زرقا، وبعدها أشكال ثانية.
 - القائمة ساحة تلعب فيها: اضغط اللوحة اللي تبيها، أو امش لها واضغط Enter.
-- فيه ستة ملابس تغيّر طريقة لعبك، ومخبأ في أرض الملح لا تفوّته.
+- فيه ستة أطقم لبس تغيّر طريقة لعبك، ومخبأ في أرض الملح لا تفوّته.
 - كل مكان له موسيقى للمشي وموسيقى للقتال.
 - الخاتمة توريك طريقك كله من فوق، وكم ضربة ضربت، ووش صار على سيفك وأخوك. وتقدر تعيدها من الإعدادات.
 - الصعوبة تختارها: سهل، عادي، صعب.

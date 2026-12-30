@@ -1,6 +1,6 @@
 # Where the music comes from
 
-All the music in the game is an original composition by [Abdullah-z3tr](https://github.com/Abdullah-z3tr). The notes are written in [`tools/score/world.py`](../tools/score/world.py) and played by [`tools/score/band.py`](../tools/score/band.py). Every sound in it is a recording of a real instrument, a real men's choir or real men shouting. No synthesiser was used. The guitar amplifier and the hall echo are calculated.
+All the music in the game is an original composition by [Abdullah-z3tr](https://github.com/Abdullah-z3tr). The notes are written in [`tools/score/world.py`](../tools/score/world.py) and played by [`tools/score/band.py`](../tools/score/band.py). Every sound in it is a recording of a real instrument, a real men's choir or recorded metal shouts. No synthesiser was used. The guitar amplifier and the hall echo are calculated.
 
 كل موسيقى اللعبة ألحان أصلية، وكل أصواتها تسجيلات آلات حقيقية وكورال رجالي حقيقي، ومرخّصة للنشر.
 
@@ -25,7 +25,7 @@ The walk and the fight of a place have the same length, the same chords and the 
 | Library | Recorded by | Licence | What it means here |
 |---|---|---|---|
 | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE): cellos, basses, violas, horns, trombones, bells, gongs, giant drums | Versilian Studios: Sam Gossner, Simon Dalzell and others | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Free for any use, no credit needed |
-| [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass), [Horse Pulse](https://github.com/sfzinstruments/Karoryfer.HorsePulse) (a low lute), [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums), [272 Merry Orks](https://github.com/sfzinstruments/karoryfer.272-merry-orks) (the shouts) | Karoryfer Samples | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Free for any use, no credit needed |
+| [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass), [Horse Pulse](https://github.com/sfzinstruments/Karoryfer.HorsePulse) (a bass tagelharpa, plucked), [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums), [272 Merry Orks](https://github.com/sfzinstruments/karoryfer.272-merry-orks) (the shouts: metal vocals, tuned down) | Karoryfer Samples | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Free for any use, no credit needed |
 | [Cithara Barbarica](https://github.com/sfzinstruments/cithara-barbarica), a ten-string medieval lyre | sfzinstruments | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Free for any use, no credit needed |
 | [Sonatina Symphonic Orchestra](https://github.com/peastman/sso): the men's choir, cymbals, timpani, chimes | Mattias Westlund | [CC Sampling Plus 1.0](https://creativecommons.org/licenses/sampling+/1.0/) | Free to use inside new works, with credit. Not allowed in advertisements |
 
