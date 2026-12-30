@@ -35,7 +35,7 @@ export function makeMusic(C,dest){const out=C.createGain(),rev=C.createConvolver
 // gong. Every blow of the sword presses the music down for a moment, so the sword is always the clearer of the two.
 import {LEN} from './assets/music/len.js';
 const PLACE=['salt','town','deep','palms','bells','kilns'];
-export function player(C,dest,level=.5){const buf={},live=new Set();let mood=0,part=0,pl=0,heat=0,home=true,over=false,on=false,cur=null,blow=null,vol=1,turn=0;
+export function player(C,dest,level=.5){const buf={},live=new Set();let mood=0,part=0,pl=0,heat=0,home=true,over=false,on=false,calm=0,cur=null,blow=null,vol=1,turn=0;
  const bus=C.createGain(),eq=C.createBiquadFilter(),air=C.createBiquadFilter();eq.type='peaking';eq.frequency.value=2700;eq.Q.value=.7;eq.gain.value=0;air.type='highshelf';air.frequency.value=3200;bus.connect(eq).connect(air).connect(dest);
  const get=n=>buf[n]||=fetch('assets/music/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>C.decodeAudioData(b)).catch(()=>{delete buf[n]});
  const want=()=>over?'end':home?'menu':mood>2.5?'boss2-f':mood>1.5?'boss1-f':PLACE[pl]+(mood>.5?'-f':'-w');
@@ -45,13 +45,14 @@ export function player(C,dest,level=.5){const buf={},live=new Set();let mood=0,p
  const strike=(w,k)=>{if(!blow)return;const s=C.createBufferSource(),g=C.createGain();s.buffer=blow;g.gain.value=level*vol*k;s.connect(g).connect(bus);s.start(Math.max(C.currentTime,w-.05))};
  const fade=(o,at,d)=>{if(!o)return;o.g.gain.cancelScheduledValues(C.currentTime);o.g.gain.setTargetAtTime(0,at,d);try{o.s.stop(at+d*7)}catch{}};
  const loud=n=>n.endsWith('-f')?.98:n==='menu'||n==='end'?1.05:1.18;
- async function change(force){if(!on)return;const n=want();if(cur?.n===n&&!force){keep();return}const id=++turn,b=await get(n);if(id===turn)keep();if(!b||id!==turn||!on||(cur?.n===n&&!force))return;const w=beat(),hard=n.endsWith('-f'),was=cur?.n.endsWith('-f'),[len,bt]=LEN[n],s=C.createBufferSource(),g=C.createGain(),off=hard?(part>.67?24:part>.3?8:0)*4*bt:0;
-  s.buffer=b;if(n!=='end'){s.loop=true;s.loopStart=.25;s.loopEnd=.25+len}g.gain.value=0;g.gain.setTargetAtTime(level*loud(n),w,hard?.012:cur?.7:.35);s.connect(g).connect(bus);s.start(w,(n==='end'?0:.25)+off);fade(cur,w,hard?.05:was?.5:.8);cur={n,s,g,t:w-off};if(hard||was)strike(w,hard?1.1:.6);
+ async function change(force){if(!on)return;const n=want();if(cur?.n===n&&!force){keep();return}const id=++turn,b=await get(n);if(id===turn)keep();if(!b||id!==turn||!on||(cur?.n===n&&!force))return;const w=beat(),hard=n.endsWith('-f'),was=cur?.n.endsWith('-f'),[len,bt]=LEN[n],s=C.createBufferSource(),g=C.createGain(),off=n==='menu'||n==='end'?0:(part>.67&&hard?24:hard||part>.01?8:0)*4*bt;
+  s.buffer=b;if(n!=='end'){s.loop=true;s.loopStart=.25;s.loopEnd=.25+len}g.gain.value=0;g.gain.setTargetAtTime(level*loud(n),w,hard?.012:cur?.7:.35);s.connect(g).connect(bus);s.start(w,(n==='end'?0:.25)+off);fade(cur,w,hard?.05:was?.5:.8);cur={n,s,g,t:w-off};if(hard)strike(w,1.1);
   eq.gain.setTargetAtTime(hard?-4:0,C.currentTime,.3);live.clear()}
  get('blow').then(b=>blow=b);
  return{bus,get now(){return cur?.n},want,get mood(){return mood},set mood(v){this.set(v,0)},
   // v: 0 walking, 1 a fight, 2 the brother, 3 the brother awake. p: how far into the stage, 0 to 1
-  set(v,p=0){const again=v>.5&&v!==mood;mood=v;part=p;change(again)},
+  // A fight keeps playing while the next one is close: only six quiet seconds bring the walk back.
+  set(v,p=0){clearTimeout(calm);mood=v;if(v<.5&&cur?.n.endsWith('-f')&&!home&&!over){calm=setTimeout(()=>{part=p;change()},6000);return}part=p;change()},
   set heat(v){if(Math.abs(v-heat)<.05)return;heat=v;air.gain.setTargetAtTime(3.5*v,C.currentTime,.5)},get heat(){return heat},
   set place(v){if(v===pl)return;pl=v;change()},set home(v){if(v===home&&!over)return;home=v;over=false;change()},end(){over=true;change()},
   set vol(v){vol=v;bus.gain.setTargetAtTime(v,C.currentTime,.05)},get vol(){return vol},

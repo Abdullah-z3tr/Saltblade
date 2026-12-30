@@ -1,10 +1,10 @@
-# Salt Swordsman · سيّاف الملح
+# Salt Blade · نصل الملح
 
 An original ink anime told three ways: a short film, a fighting game and one long-shot website. All of it runs in the browser, and every character is drawn by code.
 
 **[▶ Watch the film and play the game](https://salt-swordsman.vercel.app)**
 
-![Dhari against the Deaf Ones at sunset](docs/shots/game-1-salt-land.jpg)
+![Dhari in the salt land](docs/shots/game-1-salt-land.jpg)
 
 ## The story
 
@@ -20,40 +20,28 @@ Pictures from the film:
 | ![The Deaf Ones reach the town](docs/shots/film-3-deaf-ones.jpg) | ![The lid becomes a sword](docs/shots/film-4-forged.jpg) |
 | ![A crawler leaps](docs/shots/film-6-leap.jpg) | ![At the edge of the well](docs/shots/film-7-down-the-well.jpg) |
 
-## اللعبة باختصار
-
-<div dir="rtl">
-
-أنت ضاري، وسيفك ثقيل. تمشي في ثلاث أماكن: أرض الملح، والبلدة الفاضية، وقاع البئر. في آخرها ينتظرك أخوك صخر.
-
-- إذا لمعت عين الوحش، ضربته جاية. تفاداها.
-- عندك عشر ضربات، وقوتك تكبر من طريقتك في الضرب، بدون ما يوقف القتال.
-- بعد كل مرحلة يتغيّر ضاري: عينه تحمر، ثم تطلع شرر، ثم تصير زرقا.
-- القائمة ساحة تلعب فيها: اقطع اللوحة اللي تبيها بسيفك.
-- فيه ملابس تغيّر طريقة لعبك، ومخبأ في أرض الملح لا تفوّته.
-- الفيلم أول، وتقدر تتخطاه للعبة على طول.
-- على الجوال: لفّ جهازك بالعرض، والأزرار تطلع لك.
-
-</div>
-
 ## The game
 
-Three places, thirteen fights and one boss. A full run takes a few minutes.
+Six places, twenty-four fights and one boss: the salt land, the empty town, the drowned palms, the mountain of bells, the salt kilns and the bottom of the well.
 
 | | |
 |---|---|
-| ![Night falls on the salt land](docs/shots/game-7-night.jpg) | ![Rain over the empty town](docs/shots/game-2-empty-town.jpg) |
-| ![Lightning jumps between enemies](docs/shots/game-3-chain-lightning.jpg) | ![Powers grow from the way you fight](docs/shots/game-4-growth.jpg) |
-| ![Sakhr, at the bottom of the well](docs/shots/game-5-boss.jpg) | ![An impact frame](docs/shots/game-6-impact-frame.jpg) |
+| ![The empty town in the rain](docs/shots/place-2-empty-town.jpg) | ![The drowned palms](docs/shots/place-3-drowned-palms.jpg) |
+| ![The mountain of bells](docs/shots/place-4-bells.jpg) | ![The salt kilns](docs/shots/place-5-kilns.jpg) |
+| ![Sakhr, at the bottom of the well](docs/shots/place-6-boss.jpg) | ![The wheel, guardian of the kilns](docs/shots/fight-1-wheel.jpg) |
+| ![The sword opens on its chain](docs/shots/fight-2-chain-sword.jpg) | ![A heavy blow lands](docs/shots/fight-3-heavy.jpg) |
 
-- **Ten blows.** Each one comes from a different mix of keys, and the pause screen lists them all.
+- **Twelve blows.** Each one comes from a different mix of keys, and the pause screen lists them all.
+- **A sword with joints.** The slab opens into four plates on a chain for the long whip blow, then snaps shut.
+- **Creatures that ask for different answers.** One hides behind a door, one digs under you, one swings from a rope, one wears a bell, one rolls inside a water wheel.
 - **Cuts land where the blade does.** Limbs, heads and halves come off along the line of the swing.
+- **Three levels.** Easy, normal and hard, in the settings.
 - **He changes.** After every stage Dhari's eyes and armour turn into something new.
 - **The world answers.** Grass stays cut, crates and racks break, flags fall, crows scatter, and one mound hides a secret.
 
 ### The menu is a yard
 
-There is no list of buttons. Dhari walks up to a hanging board and cuts its ropes to choose it. Hit the well and it throws jars at you, with your best streak kept.
+There is no list of buttons. Click a hanging board, or walk up to it and press Enter. Hit the well and it throws jars at you, with your best streak kept.
 
 ![Boards hang from a beam, and the well throws jars](docs/shots/game-8-yard.jpg)
 
@@ -61,9 +49,7 @@ There is no list of buttons. Dhari walks up to a hanging board and cuts its rope
 
 Each outfit gives something and takes something. You see it move before you wear it.
 
-| | |
-|---|---|
-| ![The salt fortress: tough and slow](docs/shots/outfit-1-fortress.jpg) | ![The rider of the hot wind: fast and fragile](docs/shots/outfit-2-rider.jpg) |
+![The wardrobe: six outfits, each with its own trade](docs/shots/outfits.jpg)
 
 ### Controls
 
@@ -93,7 +79,7 @@ The site is a single camera move. Scrolling walks Dhari through the world, which
 - **Drawing:** the characters and the sword are drawn stroke by stroke on a canvas, in `art.js`.
 - **World:** three.js with PBR textures, normal and roughness maps, HDRI skies, soft shadows, ambient occlusion, ink outlines and colour grading, in `world.js`.
 - **Pixel effects:** blood, lightning and fire come from the pixelfx library, with extra square particles in `pixels.js`.
-- **Music:** original. The first stage is played by recorded instruments and a recorded men's choir, in three layers that pile up as the fight heats. Every recording and its licence is listed in [docs/music-sources.md](docs/music-sources.md). The other places still use a score generated in `music.js`.
+- **Music:** original, and written as code in `tools/score/world.py`. Every place has a walk and a fight on the same tune, the brother has two pieces, and changes land on the beat. It is played only by recordings: a men's choir, cellos, horns, a medieval lyre, distorted guitars and heavy drums. Every recording and its licence is listed in [docs/music-sources.md](docs/music-sources.md).
 - **Film:** 1 minute 50 seconds, staged in `film.js` with the same world as the game and rendered frame by frame by `tools/render-film.mjs`.
 - **Testing:** `node tools/bot.mjs` plays the whole game at four skill levels and reports time, falls and dead ends.
 
@@ -115,7 +101,26 @@ Then open `http://127.0.0.1:3078`. Use `serve.py` rather than `python -m http.se
 - pixelfx by patch-gg, MIT licence, in `lib/pixelfx/LICENSE`.
 - Textures and skies from [Poly Haven](https://polyhaven.com), CC0. Links are in `assets/SOURCES.md`.
 - IBM Plex Sans Arabic, OFL licence, in `fonts/LICENSE`.
-- First-stage music plays recordings from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0) and the Sonatina Symphonic Orchestra by Mattias Westlund (CC Sampling Plus 1.0). The full list is in `docs/music-sources.md`.
+- The music plays recordings from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Karoryfer Samples and Cithara Barbarica (all CC0), and the Sonatina Symphonic Orchestra by Mattias Westlund (CC Sampling Plus 1.0). The full list is in `docs/music-sources.md`.
 - The film's sound effects are recordings from the Sonniss GDC library, mixed into the film only.
 
 The story, characters and music are original, by [Abdullah-z3tr](https://github.com/Abdullah-z3tr).
+
+## اللعبة باختصار
+
+<div dir="rtl">
+
+«نصل الملح» فيلم قصير ولعبة قتال وموقع، كلهم في عالم واحد مرسوم بالحبر. أنت ضاري، وسيفك ثقيل. تمشي في ست أماكن: أرض الملح، والبلدة الفاضية، والنخيل الغرقان، وجبل الأجراس، وأفران الملح، وقاع البئر. في آخرها ينتظرك أخوك صخر.
+
+- إذا لمعت عين الوحش، ضربته جاية. تفاداها.
+- الوحوش أنواع كثيرة، ولكل نوع حركاته ونقطة ضعفه.
+- عندك اثنعش ضربة، وسيفك ينفتح على سلسلته، وقوتك تكبر من طريقتك في الضرب، بدون ما يوقف القتال.
+- بعد كل مرحلة يتغيّر ضاري: عينه تحمر، ثم تطلع شرر، ثم تصير زرقا، وبعدها أشكال ثانية.
+- القائمة ساحة تلعب فيها: اضغط اللوحة اللي تبيها، أو امش لها واضغط Enter.
+- فيه ستة ملابس تغيّر طريقة لعبك، ومخبأ في أرض الملح لا تفوّته.
+- كل مكان له موسيقى للمشي وموسيقى للقتال.
+- الصعوبة تختارها: سهل، عادي، صعب.
+- الفيلم أول، وتقدر تتخطاه للعبة على طول.
+- على الجوال: لفّ جهازك بالعرض، والأزرار تطلع لك.
+
+</div>

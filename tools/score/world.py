@@ -74,7 +74,7 @@ def fight(n):
         r,ch,iv=s.ch[b%16];T=b*s.BAR;sec=('A','A','B','C')[b//8];g0=low(r,38);last=b%8==7;drums(s,c,b,sec,last)
         # guitars, one on each side, each playing its own take, and the bass under them
         pat=(c['C'] if sec=='C' else c['A'])[b%2].split()
-        if sec=='B':pat=['0']+['-']*(s.n-1) if b%2==0 else ['0']+['-']*(s.n//2-1)+['1' if iv[1]==4 or b%4==1 else '3']+['-']*(s.n//2-1)
+        if sec=='B':pat=['0']+['-']*(s.n-1) if b%2==0 else ['0']+['-']*(s.n//2-1)+['0']+['-']*(s.n//2-1)
         for i,k in enumerate(pat):
             if k in'-.':continue
             t=T+i*s.st;L=1

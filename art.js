@@ -1,4 +1,4 @@
-// سيّاف الملح: the drawing engine. No image files: every line is a pen stroke made here.
+// نصل الملح: the drawing engine. No image files: every line is a pen stroke made here.
 const PAPER='#ece7db',INK='#0e0c0c',ASH='#a39d92',DUSK='#4d4843',EMBER='#e0701a',TAU=Math.PI*2;
 const rng=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,(s^s>>>14)>>>0)/4294967296);
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,ease=x=>(x=clamp(x),x*x*(3-2*x)),out=x=>1-(1-clamp(x))**3;

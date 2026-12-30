@@ -107,7 +107,7 @@ def master(s,target,W8,rt=1,duck=0):
     x*=10**((target-lufs(x))/20);k=int(.01*SR);n=N//k*k;e=np.sqrt((x[:n]**2).mean(1).reshape(-1,k).mean(1));e=np.convolve(np.pad(e,12,'wrap'),np.hanning(25)/np.hanning(25).sum(),'same')[12:-12];th=10**((target+2)/20)*.8;g=np.minimum(1,(np.maximum(e,1e-6)/th)**-.45);x*=np.interp(np.arange(N),np.arange(len(g))*k,g,period=N)[:,None]
     return ceiling(x,target)
 # a fight has to be strong from its first bar: the quieter quarters are pulled three quarters of the way up to the loudest
-def lift(x,target,k=.75):
+def lift(x,target,k=.35):
     n=len(x)//4;L=[lufs(x[i*n:(i+1)*n]) for i in range(4)];m=max(L);g=[10**((m-v)*k/20) for v in L];r=int(.03*SR);e=np.repeat(np.array(g,'f4'),n);e=np.concatenate([e,np.full(len(x)-len(e),g[-1],'f4')])
     e=np.convolve(np.pad(e,r,'edge'),np.ones(2*r+1)/(2*r+1),'valid');return ceiling(x*e[:,None],target)
 def ceiling(x,target):
