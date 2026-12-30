@@ -25,8 +25,8 @@ Dhari's brother Sakhr went down to hold them back alone. So Dhari tore the iron 
 أنت ضاري، وسيفك ثقيل. تمشي في ثلاث أماكن: أرض الملح، والبلدة الفاضية، وقاع البئر. في آخرها ينتظرك أخوك صخر.
 
 - إذا لمعت عين الوحش، ضربته جاية. تفاداها.
-- بعد كل قتال تختار بطاقة من ثلاث، وقوتك تكبر معك لين الزعيم.
-- الفيلم أول، وبعده ينفتح الشرح واللعبة.
+- قوتك تكبر من طريقتك في الضرب، بدون ما يوقف القتال.
+- الفيلم أول، وتقدر تتخطاه للعبة على طول.
 - على الجوال: لفّ جهازك بالعرض، والأزرار تطلع لك.
 
 </div>
@@ -38,7 +38,7 @@ Three places, thirteen fights and one boss. A full run takes a few minutes.
 | | |
 |---|---|
 | ![Fighting on the salt land](docs/shots/game-1-salt-land.jpg) | ![The empty town](docs/shots/game-2-empty-town.jpg) |
-| ![Lightning jumps between enemies](docs/shots/game-3-chain-lightning.jpg) | ![Pick one of three power cards](docs/shots/game-4-cards.jpg) |
+| ![Lightning jumps between enemies](docs/shots/game-3-chain-lightning.jpg) | ![Powers grow from the way you fight](docs/shots/game-4-growth.jpg) |
 | ![Sakhr, at the bottom of the well](docs/shots/game-5-boss.jpg) | ![An impact frame](docs/shots/game-6-impact-frame.jpg) |
 
 ### Controls
@@ -47,9 +47,9 @@ Three places, thirteen fights and one boss. A full run takes a few minutes.
 |---|---|
 | Walk | <kbd>A</kbd> <kbd>D</kbd> or the arrow keys |
 | Jump | <kbd>Space</kbd> |
-| Slash | <kbd>J</kbd>, <kbd>X</kbd> or left click. Three in a row make a combo |
-| Heavy blow | <kbd>K</kbd> or right click. It breaks the big ones |
-| Dodge | <kbd>Shift</kbd> |
+| Slash | <kbd>E</kbd>, <kbd>J</kbd> or left click. Three in a row make a combo |
+| Heavy blow | <kbd>Q</kbd>, <kbd>K</kbd> or right click. It breaks the big ones |
+| Dodge | <kbd>C</kbd> or <kbd>Shift</kbd> |
 | Pause | <kbd>P</kbd> or <kbd>Esc</kbd> |
 
 A gamepad works too, and phones get touch buttons.
