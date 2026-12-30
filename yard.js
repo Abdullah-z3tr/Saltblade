@@ -54,7 +54,7 @@ export function makeYard({W,game,ui,sound,buzz,keep}){
    if(q.y<.3){if(q.k==='lamp'){q.dead=1;W.pix.spray('fire',q.x,.3,18,{v:80,up:80});if(wake)score(1,q)}else{smash(q,1);if(q.k==='iron')W.kick(q.x,.8);if(wake){lose();if(++miss>2){wake=0;miss=0;next=9}}}}}
   pots=pots.filter(q=>{if(q.dead)W.scene.remove(q.m);return!q.dead});
   // he walks to a board that was pressed, and cuts it himself
-  if(goal){const b=goal,d=p.x-(X+b.x),k=d>0?1:-1,go=X+b.x+k*2-p.x;if(b.dead||b.free||!on){goal=null;game.key.l=game.key.r=0}else if(Math.abs(go)>.22&&(Math.abs(d)>2.3||Math.abs(d)<1.2)){game.key.l=go<0?1:0;game.key.r=go>0?1:0}else{game.key.l=game.key.r=0;p.face=k;if(p.s==='idle'){game.key.q=0;game.act('heavy');goal=null}}}
+  if(goal){const b=goal,d=p.x-(X+b.x),k=d>0?1:-1,go=X+b.x+k*2-p.x;if(b.dead||b.free||!on){goal=null;game.key.l=game.key.r=0}else if(Math.abs(go)>.22&&(Math.abs(d)>2.3||Math.abs(d)<1.2)){game.key.l=go<0?1:0;game.key.r=go>0?1:0}else{game.key.l=game.key.r=0;p.face=k;if(p.s==='idle'&&!b.up){game.key.q=0;game.act('heavy')}}}
   if(label){const v=new T.Vector3(wx,2.95,-1.5).project(W.cam),s=on&&!wake&&Math.abs(v.x)<.94;label.hidden=!s;if(s){label.style.left=(v.x+1)/2*innerWidth+'px';label.style.top=(1-v.y)/2*innerHeight+'px'}}}
  const pick=v=>on?boards.find(b=>!b.dead&&!b.free&&Math.abs(v.x-b.m.position.x-X)<b.w*.6&&Math.abs(v.y-b.m.position.y)<b.h*.75):null;
  return{get on(){return on},get boards(){return boards},get pots(){return pots},get n(){return n},Z,frame,pick,strike,
@@ -62,4 +62,5 @@ export function makeYard({W,game,ui,sound,buzz,keep}){
   // a board that led to a screen and back is hung again
   again(){boards.forEach(b=>{if(b.dead){rest(b);b.up=1}});goal=null},
   close(now){on=false;goal=null;if(label)label.hidden=true;pots.forEach(q=>W.scene.remove(q.m));pots=[];if(now)root.visible=false;else if(root.visible){gone=.001;sound.crumble?.();sound.slam?.();W.kick(X-6,1.4)}},
-  press(v){const b=pick(v);if(!b)return false;goal=b;return true},over(v){const b=pick(v);hover=b||null;return!!b}}}
+  // a hand on the walking keys takes him back
+  nudge(){if(goal){goal=null;game.key.l=game.key.r=0}},press(v){const b=pick(v);if(!b)return false;goal=b;return true},over(v){const b=pick(v);hover=b||null;return!!b}}}

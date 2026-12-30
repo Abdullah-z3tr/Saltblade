@@ -120,7 +120,7 @@ export function makeGame(W,ui,opt={}){const rnd=opt.rnd||Math.random;let st,si=0
  // his body follows the state; the slab, the cloth and the ground do the rest
  if(W.zoo)W.zoo.onLand=(o,v)=>{if(v<2.4)return;sound.thud?.(Math.min(1,v/9)*(o.heavy>.6?1:.55));X.spray('blood',o.x,.06,gory(6),{v:70,up:50});W.track?.(o.x,o.z,.35+o.heavy*.5,.2+rnd()*.2,2,12);if(o.heavy>.8)W.kick(o.x,.4)};
  let foot=false,lastTip=null;
- function drawHero(dt){if(W.alive){const h=W.alive.hero;h.v=dt>0?(p.x-h.x)/dt:0;h.x=p.x;h.y=p.y;if(foes.length)W.alive.halt()}const A=ATK[p.s];let n=p.s,u=0;if(n==='air'){n='leap';u=clamp(.5-p.vy/16)}else if(n==='run')u=p.n;else if(n==='idle'){u=t*.55;if(p.t>6&&!foes.length&&!st.train&&!trans)n='rest'}else if(A)u=n==='dive'?Math.min(1,p.t/.26):Math.min(1,p.t/(A.d*.8));else u=p.t/(n==='dodge'?.22:n==='fall'?.9:.3);
+ function drawHero(dt){if(W.alive){const h=W.alive.hero;h.v=dt>0?(p.x-h.x)/dt:0;h.x=p.x;h.y=p.y;h.busy=foes.length>0;if(h.busy)W.alive.halt()}const A=ATK[p.s];let n=p.s,u=0;if(n==='air'){n='leap';u=clamp(.5-p.vy/16)}else if(n==='run')u=p.n;else if(n==='idle'){u=t*.55;if(p.t>6&&!foes.length&&!st.train&&!trans)n='rest'}else if(A)u=n==='dive'?Math.min(1,p.t/.26):Math.min(1,p.t/(A.d*.8));else u=p.t/(n==='dodge'?.22:n==='fall'?.9:.3);
   H.face=p.face;H.pose(n,u);H.at(p.x,p.y,0);H.flash=p.s==='hurt'&&p.t<.08?1:0;const big=foes.reduce((m,e)=>e.s!=='die'&&Math.abs(e.x-p.x)<7&&e.K.h>2.6?1:m,0);H.lookAt=big?.16:0;H.gore=clamp(1-p.hp/p.max)*(set.blood===0?.3:.85);H.dirt=Math.min(.8,(H.dirt||0)+dt*.002);H.step?.(dt);if(!H.F)return;
   const on=A&&p.t/A.d>.12&&p.t/A.d<.8&&p.s!=='diveL';if(on)W.trailPush(H);else W.trailFade();if(dt<=0)return;
   // the point drags behind him, and bites when it falls

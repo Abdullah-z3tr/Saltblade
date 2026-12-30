@@ -3,12 +3,12 @@ import {ATK} from './game.js';
 // def: how much of a blow gets through, run / dash: how fast and how far, cost: what a dodge drinks, air: how fast breath returns, firm: small blows do not stop him
 export const FITS={
  salt:{name:'رداء الملح',line:'لبسه الأول. خفيف، ويعرف جسمه.',plus:'متوازن، بلا مفاجآت',minus:'ما يتميّز في شي',def:1,run:1,dash:1,cost:1,air:1,bars:[3,3,3,3]},
- fort:{name:'قلعة الملح',line:'حديد أجراس مصهورة، ونقوش بيوت نجد.',plus:'الضربة الخفيفة ما توقفه، ويوصله ضرر أقل',minus:'خطوته ثقيلة، وتفاديه قصير',def:.7,run:.88,dash:.78,cost:1.3,air:.92,firm:1,bars:[5,2,2,2.5],after:0},
- rider:{name:'فارس السموم',line:'بشت أسود وعمامة، وحديد قليل.',plus:'أسرع، وتفاديه أطول، ونَفَسه يرجع بسرعة',minus:'اللي يصيبه يوجعه أكثر',def:1.2,run:1.15,dash:1.25,cost:.75,air:1.3,bars:[1.5,5,5,5],after:1}};
+ fort:{name:'قلعة الملح',line:'حديد أجراس مصهورة، ونقوش بيوت نجد.',plus:'الضربة الخفيفة ما توقفه، ويوصله ضرر أقل',minus:'خطوته ثقيلة، وتفاديه قصير',def:.8,run:.88,dash:.78,cost:1.3,air:.92,firm:1,bars:[5,2,2,2.5],after:0},
+ rider:{name:'فارس السموم',line:'بشت أسود وعمامة، وحديد قليل.',plus:'أسرع، وتفاديه أطول، ونَفَسه يرجع بسرعة',minus:'اللي يصيبه يوجعه أكثر',def:1.1,run:1.15,dash:1.25,cost:.75,air:1.3,bars:[1.5,5,5,5],after:1}};
 const STAT=['الحماية','السرعة','التفادي','النَّفَس'];
 // he shows every kind of movement, one after the other: [pose, seconds]
 const SHOW=[['idle',1.5],['run',1.5],['s1',.44],['s2',.44],['s3',.8],['idle',.8],['spin',1.05],['idle',.6],['rise',.8],['hv',1.15],['idle',1],['dodge',.4],['thrust',.7]];
-export function makeDress({W,hero,ui,sound,panel,shut,save}){
+export function makeDress({W,hero,ui,sound,panel,shut,save}){let calm=0;
  const{T}=W;let on=null,list=[],i=0,k=0,u=0,rn=0,spin=0,seen={};
  // a well lid to stand on, and darkness behind it so nothing else speaks
  const g=new T.Group(),lid=new T.Mesh(new T.CylinderGeometry(1.45,1.5,.16,40),W.lidM),rim=new T.Mesh(new T.TorusGeometry(1.44,.07,8,48),W.ironM),
@@ -24,8 +24,8 @@ export function makeDress({W,hero,ui,sound,panel,shut,save}){
   // the first drawing of an outfit takes a moment, so it happens while nothing is moving
   async ready(){for(const n of Object.keys(FITS)){if(seen[n])continue;seen[n]=1;W.suit(n);await new Promise(r=>setTimeout(r,60))}},
   open({x,y=0,now,first,open,done,fresh}){list=Object.keys(FITS);on={x,y,now,open,done,fresh,draw:W.post.draw.value};W.post.draw.value=2;i=Math.max(0,list.indexOf(first||now));hero.wear(list[i]);hero.face=1;k=0;u=0;g.position.set(x,0,5.8);g.visible=true;back.material.uniforms.k.value=0;draw();
-   if(fresh){sound.gong?.();sound.surge?.();ui.buzz([40,30,120]);W.wave(x,1.6,1.3)}},
-  key(c){if(!on)return false;if(c==='KeyA'||c==='ArrowLeft')turn(1);else if(c==='KeyD'||c==='ArrowRight')turn(-1);else if(c==='KeyE'||c==='Enter')take();else if(c==='Escape')close();else return false;return true},
+   if(fresh){calm=performance.now()+900;sound.gong?.();sound.surge?.();ui.buzz([40,30,120]);W.wave(x,1.6,1.3)}},
+  key(c){if(!on)return false;if(performance.now()<calm)return true;if(c==='KeyA'||c==='ArrowLeft')turn(1);else if(c==='KeyD'||c==='ArrowRight')turn(-1);else if(c==='KeyE'||c==='Enter')take();else if(c==='Escape')close();else return false;return true},
   frame(t,dt){const q=back.material.uniforms.k;q.value+=(1-q.value)*(1-Math.exp(-dt*7));const[n,d]=SHOW[k];u+=dt;if(n==='run')rn+=dt*1.75;hero.pose(n,n==='idle'?t*.55:n==='run'?rn:Math.min(1,u/(ATK[n]?ATK[n].d*.9:d)));if(u>=d){k=(k+1)%SHOW.length;u=0;if(/^s|hv|spin|rise|thrust/.test(SHOW[k][0]))sound.swing?.(.35)}
    const X=g.position.x,Z=g.position.z;hero.at(X,.16,Z);hero.lookAt=0;hero.flash=0;hero.step(dt);lid.rotation.y+=dt*.25;if(Math.random()<dt*2)hero.push?.(.35,Math.random()<.5?1:-1);
    const c=W.cam,a=c.aspect,wide=a>1.25,D=wide?8.4:Math.min(14,9.6/Math.max(.5,a)),ox=wide?1.75*Math.min(1.25,a/1.6):0;c.position.set(X+ox+Math.sin(t*.35)*.12,wide?1.95:2.4,Z+D);c.lookAt(X+ox,wide?1.62:.7,Z);

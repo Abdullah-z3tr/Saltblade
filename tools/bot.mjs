@@ -1,13 +1,15 @@
-// node tools/bot.mjs [runs]: plays the whole game without drawing it, at four skill levels, and reports balance and dead ends.
+// node tools/bot.mjs [runs] [salt|fort|rider]: plays the whole game without drawing it, at four skill levels, and reports balance and dead ends.
 import {registerHooks} from 'node:module';import {pathToFileURL} from 'node:url';import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');registerHooks({resolve:(s,c,n)=>s==='three'?{url:pathToFileURL(root+'/lib/three.module.js').href,shortCircuit:true}:n(s,c)});
 globalThis.rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const T=await import('three');for(const[k,v]of Object.entries({ease:t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)},out:t=>1-(1-Math.max(0,Math.min(1,t)))**3,clamp:(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp:(a,b,t)=>a+(b-a)*t}))globalThis[k]=v;
-const {makeGame,STAGES}=await import('../game.js');const no=()=>{};
+const {makeGame,STAGES}=await import('../game.js');
+// node tools/bot.mjs 5 fort : the same players in another outfit
+const FIT=process.argv[3]&&(await import('../dress.js')).FITS[process.argv[3]];const no=()=>{};
 const fakeWorld=()=>{const pix=new Proxy({ambient:[]},{get:(o,k)=>k in o?o[k]:no});class A{constructor(){this.g=new T.Group()}pose(){}at(){}remove(){}tip(){return new T.Vector3()}}
  return{T,scene:new T.Scene(),cam:new T.PerspectiveCamera(),post:{draw:{value:2},impact:{value:0},heat:{value:0}},spark:{intensity:0,position:new T.Vector3()},crack:{value:0},pix,Hero:A,Foe:A,jarM:new T.MeshBasicMaterial(),place:0,setPlace(i){this.place=i},burst:no,kick:no,render:no,trailPush:no,trailFade:no,trailClear:no,gear:no,crackTint:no,Beast:A,ripple:no,wave:no,setHour:no,hero3:{value:new T.Vector3()}}};
 const LEVELS={masher:{react:9,dodge:0,jump:0,rest:.05},beginner:{react:.42,dodge:.25,jump:.3,rest:.55},normal:{react:.24,dodge:.6,jump:.65,rest:.25},good:{react:.12,dodge:.9,jump:.9,rest:.08}};
 function play(lv,seed){const L=LEVELS[lv],r=rng(seed);let g,won=null,dead=0,where={},t=0,wait=0,idle=0,lastX=0,stuck=null;const ui=new Proxy({lose(){dead++;const k=g.si+'.'+g.wi;where[k]=(where[k]||0)+1;dead>25?won={fail:1}:g.retry()},win(s){won=s}},{get:(o,k)=>o[k]||no});
- g=makeGame(fakeWorld(),ui,{rnd:r});g.start();const seen=new Map(),times=[];let si=0,ts=0;const low={};
+ g=makeGame(fakeWorld(),ui,{rnd:r});if(FIT)g.fit=FIT;g.start();const seen=new Map(),times=[];let si=0,ts=0;const low={};
  while(!won&&t<2400){t+=1/60;g.frame(1/60);if(g.si!==si){times.push(Math.round(t-ts));ts=t;si=g.si}const p=g.p;wait-=1/60;if(g.foes.length){const k=g.si+'.'+g.wi;low[k]=Math.min(low[k]??100,Math.round(p.hp/p.max*100))}g.key.l=g.key.r=0;const f=g.foes.filter(e=>e.s!=='die'&&e.s!=='rise').sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x));
   if(Math.abs(p.x-lastX)>.5||f.length){lastX=p.x;idle=0}else if((idle+=1/60)>25){stuck={si:g.si,wi:g.wi,x:p.x.toFixed(1),active:g.active,foes:g.foes.length};break}
   for(const s of g.shocks)if(!seen.has(s)&&(p.x-s.x)*s.d>0&&(p.x-s.x)*s.d<2.4){seen.set(s,1);if(r()<L.jump)g.act('jump')}
