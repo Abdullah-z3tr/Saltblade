@@ -9,7 +9,7 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i
 export const PLACES=[
  {sky:'day',disc:[-.3,.2,-1],discR:.115,light:[-.62,.62,-.62],sun:0xfff0d8,sunI:3.3,env:.17,self:.34,exp:.82,rim:[1.1,.62,.30],fog:[.80,.40,.30],fogD:.015,lo:[.060,.050,.095],hi:[1.0,.88,.68],mid:[.66,.27,.23],sat:.5,con:1.28,vig:.85},
  {sky:'dusk',disc:[-.16,.2,-1],discR:.14,light:[-.4,.55,-.75],sun:0xffc9a0,sunI:3.8,env:.75,self:.32,exp:1.12,fog:[.23,.17,.15],fogD:.016,lo:[.045,.03,.036],hi:[1.0,.87,.74],mid:[.58,.25,.20],sat:.58,con:1.18,vig:.75,rim:[.9,.34,.2]},
- {sky:'well',disc:[0,1,0],discR:.05,light:[.12,1,.16],sun:0xdfeaff,sunI:6.5,env:.5,self:.36,exp:1.0,fog:[.03,.04,.05],fogD:.02,lo:[.022,.028,.036],hi:[.90,.97,1.0],mid:[.16,.37,.46],sat:.25,con:1.28,vig:.9,rim:[.25,.5,.62]}];
+ {sky:'well',disc:[0,1,0],discR:.05,light:[.12,1,.16],sun:0xdfeaff,sunI:6.5,env:.5,self:.36,exp:1.0,fog:[.03,.04,.05],fogD:.02,lo:[.022,.028,.036],hi:[.90,.97,1.0],mid:[.16,.37,.46],sat:.25,con:1.28,vig:.9,rim:[0.65,1.3,1.61]}];
 const load=(l,u)=>new Promise((ok,no)=>l.load(u,ok,undefined,no));
 
 import {makePixels} from './film-pixels.js';import {makeHero} from '../hero.js';import {noiseTex} from '../sky.js';
