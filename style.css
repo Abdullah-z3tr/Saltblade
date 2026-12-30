@@ -61,3 +61,9 @@ kbd{font:700 .95em Plex;background:var(--ink);color:var(--paper);padding:.05em .
 @media (max-height:480px) and (pointer:coarse){.s.train{justify-content:flex-start;padding-top:10px}.s.train h2{display:none}#moves{position:sticky;top:10px;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;padding:.7rem 1.2rem;font-size:.85rem;min-width:0;max-width:78vw;margin-inline-end:84px}#moves b{display:none}}
 /* narrow windows: words sit above the hero, not on his face */
 @media (max-aspect-ratio:1/1){.s.left,.s.high,.s.right{justify-content:center;padding-top:6vh;padding-bottom:64vh}.s.low{padding-bottom:98vh}}
+
+#place small{display:block;font-size:.42em;opacity:.75;margin-bottom:.2em}
+#place.form{color:#ffd9c4;text-shadow:0 0 .5em rgba(255,60,30,.8),0 .04em 0 #1a0508}
+#blows{list-style:none;margin:.9rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.3rem .9rem;text-align:start}
+#blows li{display:grid;grid-template-columns:4.6rem auto;gap:0 .5rem;align-items:center;font-size:.86rem}
+#blows span{grid-column:1/-1;opacity:.75;font-size:.8rem}#blows .off b{opacity:.55}#blows i{font-style:normal;display:flex;gap:.25rem;align-items:center;justify-content:flex-end}#blows em{font-style:normal;opacity:.7;font-size:.78rem}

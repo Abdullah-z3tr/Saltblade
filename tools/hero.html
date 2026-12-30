@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>wait</title><style>html,body{margin:0;background:#000}canvas{display:block}</style><script type="importmap">{"imports":{"three":"../lib/three.module.js"}}</script><base href="../"><script src="art.js"></script><canvas id="c" width="1366" height="768"></canvas>
+<script type="module">
+// a bench for the hero: ?p=idle,0.2;s1,.6&w=place&h=hour&o=outfit&d=distance&s=seconds of cloth&v=speed
+import {makeStage} from './world.js';
+try{const q=new URLSearchParams(location.search),W=await makeStage(document.querySelector('#c'),{keep:true});window.W=W;W.resize(1366,768,1);W.setPlace(+(q.get('w')||0));W.setHour(+(q.get('h')||0),1);W.post.draw.value=2;
+if(q.get('g'))W.gear(Object.fromEntries(q.get('g').split(',').map(k=>[k,1])));const L=(q.get('p')||'idle,0').split(';').map(s=>s.split(',')),D=+(q.get('d')||8),gap=+(q.get('gap')||2.6),X0=-36,O=(q.get('o')||'salt').split(','),v=+(q.get('v')||0),t0=performance.now();
+const H=L.map((p,i)=>{const fm=(q.get('form')||'0').split(',').map(Number),h=new W.Hero({outfit:O[i%O.length],form:fm[i%fm.length]});h.face=+(q.get('f')||1);h.x0=X0+(i-(L.length-1)/2)*gap;h.p=p;return h});window.heroes=H;window.made=performance.now()-t0;
+const n=Math.round(+(q.get('s')||1.2)*60);for(let i=0;i<=n;i++)for(const h of H){const u=+h.p[1];h.pose(h.p[0],h.p[2]?u*Math.min(1,i/n):u);h.at(h.x0-h.face*(+(h.p[4]||v))*(i-n)/60,+(h.p[3]||0),0);h.step(1/60)}
+W.cam.position.set(X0+(+(q.get('cx')||0)),+(q.get('cy')||1.5),D);W.cam.lookAt(X0+(+(q.get('cx')||0)),+(q.get('ly')||1.35),0);W.crack.value=+(q.get('hot')||.7);for(let i=0;i<3;i++)W.render(3+i*.02,.02,X0);document.title='ok'}catch(e){document.title='bad';console.error(e.stack)}
+</script>

@@ -1,7 +1,7 @@
 // Pixel-art effects over the ink world: patch-gg/pixelfx effects (MIT) plus our own blood, sparks and embers.
 // They live on one pixel grid that is locked to the world, and are drawn after the ink pass so they stay crisp.
 import * as T from 'three';
-export const BLOOD=['#1a0308','#450812','#7d0f1b','#b3182a','#e02c3c','#ff6a5e'],SALT=['#2b2622','#5d5348','#94866f','#c9b897','#eee0c2','#fffaf0'];
+export const BLOOD=['#120204','#2c0508','#540a0e','#7e1015','#9c1518','#b92a22'],SALT=['#2b2622','#5d5348','#94866f','#c9b897','#eee0c2','#fffaf0'];
 // every effect is a finished sheet of frames (see tools/bake-fx.mjs): name -> {w,h,x,y: where its origin is, n frames, c per row}
 export async function makePixels(world,PPM=30){const F=await(await fetch('assets/fx/fx.json')).json(),FPS=F.fps;delete F.fps;await Promise.all(Object.entries(F).map(async([k,f])=>{const im=new Image();im.src=`assets/fx/${k}.png`;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);f.W=im.width;f.H=im.height;f.d=new Uint32Array(g.getImageData(0,0,im.width,im.height).data.buffer)}));
  const W=480,H=270,data=new Uint8Array(W*H*4),out=new Uint32Array(data.buffer),tex=new T.DataTexture(data,W,H);tex.magFilter=tex.minFilter=T.NearestFilter;tex.flipY=false;
