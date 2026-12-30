@@ -30,22 +30,30 @@ export function makeMusic(C,dest){const out=C.createGain(),rev=C.createConvolver
   else{const h=I>1.5;const kick=h?[0,.75,1.5,2,2.75,3.5]:[0,1.5,2,3.25];kick.forEach((a,i)=>drum(t+a*b,i?.62:.95,h?52:58));for(const a of[1,3])hit(t+a*b,.34,1900,.09);for(let i=0;i<16;i++)hit(t+i*b/4,(i%4==2?.10:.045)*(h?1.4:1),5200,.03,2);
    const r=[0,0,7,0,1,0,4,1];for(let i=0;i<8;i++)oud(t+i*b/2,r[(i+n*2)%8]-(h&&i%4==0?7:0),i%2?.55:.85,1);if(n%2==0||h)for(const[a,i,v]of ph)oud(t+a*b,i+7,v*.62);if(h){bow(t,deg(n%4==3?1:0)*1,BAR,.07,900);bow(t,deg(n%4<2?4:5),BAR,.045,1100);if(n%4==3)for(let i=0;i<8;i++)drum(t+(2+i*.25)*b,.3+i*.07,84)}else if(n%4==2)bow(t,deg(n%8==2?7:8),BAR*1.6,.04,1000)}},
   end(t){drum(t,1,46);oud(t,0,.9);oud(t+.05,7,.5);bow(t,hz(-12),5,.09);choir(t,[0,4,7].map(deg),4.5,.05,1)}}}
-// The live player. The first stage has its own piece, played by recorded instruments (tools/score/salt.py):
-// three layers of the same minute, laid over each other. Walking keeps the first, a fight brings the second in
-// on the beat under one blow of drum and gong, and fury adds the third. The other places still use the loops
-// recorded from the score above. Every blow of the sword presses the music down for a moment.
-const SALT={P:60,beat:.625,walk:'salt-a',fight:'salt-b',fury:'salt-c',blow:'salt-blow'};
-export function player(C,dest,level=.5){const P=BAR*8,LEN=n=>n.startsWith('salt')?SALT.P:P,NAMES=['salt-a','salt-b','salt-c','walk1','walk2','fight','boss'],tr={};let mood=0,pl=0,heat=0,on=false,t0=0,blow=null;
- const bus=C.createGain(),eq=C.createBiquadFilter();eq.type='peaking';eq.frequency.value=2500;eq.Q.value=.6;eq.gain.value=0;bus.connect(eq).connect(dest);
- const get=async n=>C.decodeAudioData(await(await fetch('assets/music/'+n+'.mp3')).arrayBuffer());
- const load=async n=>{const b=await get(n),g=C.createGain();g.gain.value=0;g.connect(bus);tr[n]={b,g};if(on)go(n);mix()};
- const go=n=>{const t=tr[n],s=C.createBufferSource(),L=LEN(n),w=C.currentTime+.06;s.buffer=t.b;s.loop=true;s.loopStart=.25;s.loopEnd=.25+L;s.connect(t.g);s.start(w,.25+(w-t0)%L);t.s=s};
- const next=()=>{const b=SALT.beat,x=(C.currentTime-t0)/b;return t0+Math.ceil(x+.06)*b};
- const vol=()=>{const v={};if(mood>1.5)v.boss=1;else if(pl===0){const f=mood>.5;v['salt-a']=f?.42:1.12;v['salt-b']=f?1:0;v['salt-c']=f?.72*heat:0}else if(mood>.5)v.fight=.85;else v['walk'+pl]=.8;return v};
- const mix=(at=C.currentTime)=>{const v=vol();for(const n in tr){const x=on?level*(v[n]||0):0,g=tr[n].g.gain;if(tr[n].x===x)continue;const up=x>(tr[n].x||0);tr[n].x=x;g.cancelScheduledValues(C.currentTime);g.setTargetAtTime(x,at,n==='salt-b'?(up?.05:.9):n==='salt-c'?(up?.4:1.1):up?.3:.6)}eq.gain.setTargetAtTime(mood>.5?-3.5:0,C.currentTime,.3)};
- NAMES.reduce((p,n)=>p.then(()=>load(n)).catch(()=>{}),Promise.resolve()).then(()=>get(SALT.blow)).then(b=>blow=b).catch(()=>{});
- return{tr,bus,set mood(v){if(v===mood)return;const was=mood>.5;mood=v;const f=v>.5;if(pl===0&&on&&was!==f&&v<1.5){const w=next();if(blow){const s=C.createBufferSource(),g=C.createGain();s.buffer=blow;g.gain.value=level*(f?1.15:.6);s.connect(g).connect(bus);s.start(Math.max(C.currentTime,w-.05))}mix(w)}else mix()},get mood(){return mood},
-  // 0 an ordinary fight, 1 a desperate one
-  set heat(v){if(Math.abs(v-heat)<.05)return;heat=v;mix()},get heat(){return heat},
-  duck(k=.5){if(!on)return;const g=bus.gain,t=C.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(1-.5*Math.min(1,k),t,.007);g.setTargetAtTime(1,t+.1+.08*k,.16)},
-  set place(v){pl=v;mix()},get want(){return Object.keys(vol())[0]},play(){if(!on){on=true;t0=C.currentTime;for(const n in tr)go(n)}mix()},stop(){on=false;mix();for(const n in tr){const s=tr[n].s;if(s){s.stop(C.currentTime+2.5);tr[n].s=null}}}}}
+// The live player. Every place has a walk and a fight of its own, the brother has two pieces, the menu and the ending
+// one each: recorded instruments, written in tools/score/world.py. A change lands on a beat, under one blow of drum and
+// gong. Every blow of the sword presses the music down for a moment, so the sword is always the clearer of the two.
+import {LEN} from './assets/music/len.js';
+const PLACE=['salt','town','deep','palms','bells','kilns'];
+export function player(C,dest,level=.5){const buf={},live=new Set();let mood=0,part=0,pl=0,heat=0,home=true,over=false,on=false,cur=null,blow=null,vol=1,turn=0;
+ const bus=C.createGain(),eq=C.createBiquadFilter(),air=C.createBiquadFilter();eq.type='peaking';eq.frequency.value=2700;eq.Q.value=.7;eq.gain.value=0;air.type='highshelf';air.frequency.value=3200;bus.connect(eq).connect(air).connect(dest);
+ const get=n=>buf[n]||=fetch('assets/music/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>C.decodeAudioData(b)).catch(()=>{delete buf[n]});
+ const want=()=>over?'end':home?'menu':mood>2.5?'boss2-f':mood>1.5?'boss1-f':PLACE[pl]+(mood>.5?'-f':'-w');
+ // only what this place can need stays in memory
+ const keep=()=>{const k=new Set(home?['menu','salt-w']:[PLACE[pl]+'-w',PLACE[pl]+'-f',...(pl===2?['boss1-f','boss2-f','end']:[]),want()]);for(const n in buf)if(!k.has(n)&&n!==cur?.n)delete buf[n];k.forEach(get)};
+ const beat=()=>{const c=C.currentTime;if(!cur)return c+.05;const b=LEN[cur.n]?.[1]||.5;return cur.t+Math.ceil((c+.05-cur.t)/b)*b};
+ const strike=(w,k)=>{if(!blow)return;const s=C.createBufferSource(),g=C.createGain();s.buffer=blow;g.gain.value=level*vol*k;s.connect(g).connect(bus);s.start(Math.max(C.currentTime,w-.05))};
+ const fade=(o,at,d)=>{if(!o)return;o.g.gain.cancelScheduledValues(C.currentTime);o.g.gain.setTargetAtTime(0,at,d);try{o.s.stop(at+d*7)}catch{}};
+ const loud=n=>n.endsWith('-f')?.98:n==='menu'||n==='end'?1.05:1.18;
+ async function change(force){if(!on)return;const n=want();if(cur?.n===n&&!force){keep();return}const id=++turn,b=await get(n);if(id===turn)keep();if(!b||id!==turn||!on||(cur?.n===n&&!force))return;const w=beat(),hard=n.endsWith('-f'),was=cur?.n.endsWith('-f'),[len,bt]=LEN[n],s=C.createBufferSource(),g=C.createGain(),off=hard?(part>.67?24:part>.3?8:0)*4*bt:0;
+  s.buffer=b;if(n!=='end'){s.loop=true;s.loopStart=.25;s.loopEnd=.25+len}g.gain.value=0;g.gain.setTargetAtTime(level*loud(n),w,hard?.012:cur?.7:.35);s.connect(g).connect(bus);s.start(w,(n==='end'?0:.25)+off);fade(cur,w,hard?.05:was?.5:.8);cur={n,s,g,t:w-off};if(hard||was)strike(w,hard?1.1:.6);
+  eq.gain.setTargetAtTime(hard?-4:0,C.currentTime,.3);live.clear()}
+ get('blow').then(b=>blow=b);
+ return{bus,get now(){return cur?.n},want,get mood(){return mood},set mood(v){this.set(v,0)},
+  // v: 0 walking, 1 a fight, 2 the brother, 3 the brother awake. p: how far into the stage, 0 to 1
+  set(v,p=0){const again=v>.5&&v!==mood;mood=v;part=p;change(again)},
+  set heat(v){if(Math.abs(v-heat)<.05)return;heat=v;air.gain.setTargetAtTime(3.5*v,C.currentTime,.5)},get heat(){return heat},
+  set place(v){if(v===pl)return;pl=v;change()},set home(v){if(v===home&&!over)return;home=v;over=false;change()},end(){over=true;change()},
+  set vol(v){vol=v;bus.gain.setTargetAtTime(v,C.currentTime,.05)},get vol(){return vol},
+  duck(k=.5){if(!on)return;const g=bus.gain,t=C.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(vol*(1-.52*Math.min(1,k)),t,.007);g.setTargetAtTime(vol,t+.1+.08*k,.16)},
+  play(){if(on)return;on=true;change(true)},stop(){on=false;turn++;fade(cur,C.currentTime,.5);cur=null}}}
